@@ -24,7 +24,7 @@ function chooseAvatar() {
         const canvas = document.createElement('canvas');
         canvas.width = canvas.height = Math.min(size, 192);
         const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#fffaf2';
+        ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.drawImage(image, (image.width - size) / 2, (image.height - size) / 2,
           size, size, 0, 0, canvas.width, canvas.height);
@@ -102,8 +102,13 @@ function render() {
       root.querySelector('.dialog-close')).focus({ preventScroll: true });
   } else {
     const target = dialogChanged ? dialogTrigger : previous.dataset;
-    const control = target?.bindTap && [...root.querySelectorAll('button[data-bind-tap]')].find(button =>
-      !button.disabled && Object.entries(target).every(([name, value]) => button.dataset[name] === value));
+    const controls = [...root.querySelectorAll('button[data-bind-tap]:not(:disabled)')];
+    let control = target?.bindTap && controls.find(button =>
+      Object.entries(target).every(([name, value]) => button.dataset[name] === value));
+    if (!control && target?.bindTap === 'move') {
+      control = controls.find(button => button.dataset.bindTap === 'move' && button.dataset.id === target.id)
+        || root.querySelector('.sort-toggle');
+    }
     if (control) control.focus({ preventScroll: true });
   }
   displayedDialog = page.data.dialog;

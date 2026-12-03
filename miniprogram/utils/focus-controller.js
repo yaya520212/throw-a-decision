@@ -4,6 +4,18 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (habit) {
   'use strict';
 
+  const avatarTones = {
+    'focus-self': 'pink',
+    'focus-parents': 'sky',
+    'focus-pride': 'lilac',
+    'focus-envy': 'mint',
+    'focus-anger': 'coral',
+    'focus-sloth': 'periwinkle',
+    'focus-greed': 'amber',
+    'focus-gluttony': 'peach',
+    'focus-desire': 'orchid',
+  };
+
   return function create(platform) {
     let store;
     let unloaded = false;
@@ -24,7 +36,7 @@
       data: {
         items: [], balance: null, likesToday: 0, likeLimit: 50, depositLimit: 2,
         dialog: '', form: emptyForm(), formError: '', error: '', avatarBusy: false,
-        headerStyle: '',
+        headerStyle: '', sortMode: false,
       },
       setData(patch) { Object.assign(this.data, patch); },
       refresh(patch = {}) {
@@ -33,6 +45,7 @@
           view.items = view.items.map(item => ({
             ...item,
             avatar: brokenAvatars.has(item.avatar) ? '' : item.avatar,
+            avatarTone: avatarTones[item.id] || (item.kind === 'investment' ? 'sky' : 'peach'),
           }));
           this.setData({ ...view, error: '', ...patch });
         } catch (error) {
@@ -41,6 +54,7 @@
       },
       onShow() { this.refresh(); },
       onUnload() { unloaded = true; },
+      toggleSortMode() { this.setData({ sortMode: !this.data.sortMode }); },
       openHelp() { this.setData({ dialog: 'help' }); },
       openAdd() { this.setData({ dialog: 'add', form: emptyForm(), formError: '' }); },
       openBio(e) {

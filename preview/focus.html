@@ -5,44 +5,72 @@
       <button class="help-button" data-bind-tap="openHelp" aria-label="关注玩法">？</button>
     </div>
     <div class="focus-summary">
-      <span>可用硬币 <span class="balance">{{balance === null ? '—' : balance}}</span></span>
-      <span>今日点赞 {{likesToday}} / {{likeLimit}}</span>
+      <div class="balance-tile">
+        <div class="balance-icon" aria-data-hidden="true"><span class="coin-face">币</span></div>
+        <div class="balance-copy">
+          <span class="summary-label">可用硬币</span>
+          <span class="balance">{{balance === null ? '—' : balance}}</span>
+        </div>
+      </div>
+      <div class="likes-tile">
+        <span class="summary-label">今日点赞</span>
+        <span class="daily-likes">{{likesToday}} <span class="like-limit">/ {{likeLimit}}</span></span>
+      </div>
     </div>
-    <button class="add-focus" data-bind-tap="openAdd">＋ 新增关注项</button>
+    <div class="focus-toolbar">
+      <button class="add-focus" data-bind-tap="openAdd">＋ 新增关注项</button>
+      <button class="sort-toggle {{sortMode ? 'is-sorting' : ''}}" data-bind-tap="toggleSortMode" aria-pressed="{{sortMode}}">
+        <span aria-data-hidden="true">{{sortMode ? '✓' : '⇅'}}</span>
+        <span>{{sortMode ? '完成' : '排序'}}</span>
+      </button>
+    </div>
   </div>
 
   <div class="focus-list">
     <div data-for="{{items}}" class="focus-card" data-focus-id="{{item.id}}">
       <div class="focus-profile">
-        <button class="avatar" data-id="{{item.id}}" data-bind-tap="changeAvatar" data-disabled="{{avatarBusy}}" aria-label="更换{{item.name}}的头像">
+        <button class="avatar avatar-{{item.avatarTone}}" data-id="{{item.id}}" data-bind-tap="changeAvatar" data-disabled="{{avatarBusy}}" aria-label="更换{{item.name}}的头像">
           <span>{{item.initial}}</span>
           <img  data-if="{{item.avatar}}" src="{{item.avatar}}" mode="aspectFill" data-id="{{item.id}}" data-src="{{item.avatar}}" data-bind-error="avatarError">
         </button>
         <div class="focus-identity">
           <span class="focus-name">{{item.name}}</span>
-          <span class="focus-kind {{item.kind}}">{{item.kind === 'investment' ? '存进小金库（可取回）' : '花掉消耗（不退回）'}}</span>
+          <span class="focus-kind {{item.kind}}">{{item.kind === 'investment' ? '🌱 存进小金库' : '🔥 花掉消耗'}}</span>
         </div>
-        <button class="follow-toggle {{item.followed ? 'followed' : ''}}" data-id="{{item.id}}" data-bind-tap="toggleFollow">{{item.followed ? '取消关注' : '关注'}}</button>
+        <button class="follow-toggle {{item.followed ? 'followed' : ''}}" data-id="{{item.id}}" data-bind-tap="toggleFollow" aria-pressed="{{item.followed}}" aria-label="{{item.followed ? '已关注，点击取消关注' : '关注'}}{{item.name}}">{{item.followed ? '✓ 已关注' : '+ 关注'}}</button>
       </div>
-      <div class="focus-bio">
-        <span>{{item.bio || '还没有简介'}}</span>
-        <button data-id="{{item.id}}" data-bind-tap="openBio">编辑简介</button>
-      </div>
-      <div class="focus-stats">
-        <span>点赞 {{item.likes}}</span>
-        <span>已投 {{item.invested}} 币</span>
-        <span data-if="{{item.kind === 'investment'}}">小金库 {{item.vault}} 币 · 今日投币 {{item.depositsToday}} / {{depositLimit}}</span>
+      <button class="focus-bio" data-id="{{item.id}}" data-bind-tap="openBio" aria-label="编辑{{item.name}}的简介">
+        <span class="bio-copy">{{item.bio || '写一句简介'}}</span>
+        <span class="bio-pencil" aria-data-hidden="true">✎</span>
+      </button>
+      <div class="vault-strip" data-if="{{item.kind === 'investment'}}">
+        <span class="vault-badge">小金库 <span class="vault-value">{{item.vault}} 币</span></span>
+        <span class="vault-total">已投 {{item.invested}} 币</span>
+        <div class="vault-progress" aria-label="今日投币 {{item.depositsToday}} / {{depositLimit}} 次">
+          <span aria-data-hidden="true">今日 {{item.depositsToday}}/{{depositLimit}}</span>
+          <div class="vault-meter" aria-data-hidden="true">
+            <div class="vault-step {{item.depositsToday >= 1 ? 'filled' : ''}}"></div>
+            <div class="vault-step {{item.depositsToday >= 2 ? 'filled' : ''}}"></div>
+          </div>
+        </div>
       </div>
       <div class="focus-actions">
-        <button data-id="{{item.id}}" data-bind-tap="like">点赞</button>
-        <button data-id="{{item.id}}" data-amount="1" data-bind-tap="fund" data-disabled="{{balance < 1}}">投 1 币</button>
-        <button data-id="{{item.id}}" data-amount="2" data-bind-tap="fund" data-disabled="{{balance < 2}}">投 2 币</button>
-        <button data-if="{{item.kind === 'investment'}}" data-id="{{item.id}}" data-bind-tap="withdraw" data-disabled="{{!item.vault}}">取出</button>
+        <button class="like-action {{item.likes > 0 ? 'has-likes' : ''}}" data-id="{{item.id}}" data-bind-tap="like" aria-label="点赞{{item.name}}，已有{{item.likes}}次点赞">
+          <span class="action-icon" aria-data-hidden="true">👍</span>
+          <span>{{item.likes}}</span>
+        </button>
+        <div class="fund-actions" aria-label="投币">
+          <div class="fund-icon" aria-data-hidden="true"><span class="coin-face">币</span></div>
+          <button class="fund-action" data-id="{{item.id}}" data-amount="1" data-bind-tap="fund" data-disabled="{{balance < 1}}">投1币</button>
+          <button class="fund-action" data-id="{{item.id}}" data-amount="2" data-bind-tap="fund" data-disabled="{{balance < 2}}">投2币</button>
+        </div>
+        <button class="withdraw-action" data-if="{{item.kind === 'investment'}}" data-id="{{item.id}}" data-bind-tap="withdraw" data-disabled="{{!item.vault}}">取出</button>
+        <span class="spent-total" data-if="{{item.kind === 'consumption'}}">已投 {{item.invested}} 币</span>
       </div>
-      <div class="focus-sort">
+      <div class="focus-sort" data-if="{{sortMode}}">
         <button data-id="{{item.id}}" data-direction="top" data-bind-tap="move" data-disabled="{{index === 0}}">置顶</button>
-        <button data-id="{{item.id}}" data-direction="up" data-bind-tap="move" data-disabled="{{index === 0}}">上移</button>
-        <button data-id="{{item.id}}" data-direction="down" data-bind-tap="move" data-disabled="{{index === items.length - 1}}">下移</button>
+        <button data-id="{{item.id}}" data-direction="up" data-bind-tap="move" data-disabled="{{index === 0}}" aria-label="上移{{item.name}}">↑</button>
+        <button data-id="{{item.id}}" data-direction="down" data-bind-tap="move" data-disabled="{{index === items.length - 1}}" aria-label="下移{{item.name}}">↓</button>
       </div>
     </div>
   </div>
