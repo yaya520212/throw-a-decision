@@ -1,0 +1,110 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="icon" href="../miniprogram/assets/nav-icons/coin.svg"><meta name="viewport" content="width=device-width,initial-scale=1"><title>时间歌单 · 抛个决定</title><link rel="stylesheet" href="./habits.css"></head><body data-view="habits"><main id="habit-root"></main><template id="habit-template"><div class="habit-app {{gentle ? 'gentle' : ''}}">
+ <div class="main-scroll" style="{{headerStyle}}" aria-data-hidden="{{!!modal}}">
+  <div class="playlist-cover">
+   <img  class="playlist-art" src="../miniprogram/assets/time-playlist-cover.webp" mode="aspectFill" webp="{{true}}" aria-data-hidden="true">
+   <div class="playlist-cover-copy">
+    <span class="page-title">时间歌单</span>
+    <button class="playlist-benchmark" data-bind-tap="openBenchmark" aria-label="打开时间基准算盘">时间算盘 <span>↗</span></button>
+   </div>
+  </div>
+  <div data-hidden="{{tab !== 'habits'}}">
+   <div class="playlist-sub">
+    <div class="playlist-total">
+     <span class="playlist-total-label">自律时间 · 当前硬币</span>
+     <div class="playlist-total-values">
+      <span><span class="playlist-total-number">{{playlistMinutes}}</span> 分钟</span>
+      <span class="playlist-total-separator" aria-data-hidden="true">/</span>
+      <span><span class="playlist-total-number">{{playlistBalance}}</span> 硬币</span>
+     </div>
+    </div>
+    <div class="playlist-settings">
+     <button data-bind-tap="toggleGentle" aria-label="切换轻动效" aria-pressed="{{gentle}}">{{gentle ? '轻动效' : '动效'}}</button>
+     <button data-bind-tap="toggleSound" aria-label="切换奖励音效" aria-pressed="{{!muted}}">{{muted ? '音效关' : '音效开'}}</button>
+    </div>
+   </div>
+   <div class="toolbar"><button class="add-button" data-bind-tap="add"><span class="plus-disc">＋</span><span>添加音乐</span></button><div class="tools"><button class="heart icon-button" data-bind-tap="random" aria-label="随机推荐习惯">♥</button><button class="icon-button" data-bind-tap="filters" aria-label="筛选习惯"><div class="funnel-icon"><div class="funnel-top"></div><div class="funnel-stem"></div></div></button><button class="icon-button sort-button" data-bind-tap="sort" aria-label="切换排序">↕</button></div></div>
+   <div class="filter-summary" data-hidden="{{!filter.kind && !filter.importance}}"><span>正在筛选 {{filter.kind === 'habit' ? '习惯' : filter.kind === 'task' ? '任务' : ''}} {{filter.importance ? '重要程度 '+filter.importance : ''}}</span><button data-bind-tap="filters">修改</button></div>
+   <div class="habit-list">
+    <div data-for="{{items}}"  class="habit-row-wrap {{feedbackId === item.id && feedbackFace === '(╥﹏╥)' ? 'fading' : ''}}">
+     <div class="swipe-back {{swipeId === item.id && swipeX < 0 ? 'swipe-left' : 'swipe-right'}}" style="opacity:{{swipeId === item.id ? swipeProgress / 100 : 0}}" aria-data-hidden="true"><div class="swipe-feedback"><img  class="swipe-sticker" src="{{swipeX < 0 ? '/assets/time-stickers/reassure.png' : '/assets/time-stickers/celebrate.png'}}" mode="aspectFit" ><span class="swipe-caption">{{swipeX < 0 ? '没关系没关系' : '太好了'}}</span></div></div>
+     <div class="habit-row {{swipeId === item.id && swipeProgress >= 100 ? 'near-confirm' : ''}}" style="transform:translateX({{swipeId === item.id ? swipeX : 0}}px);opacity:{{swipeId === item.id && swipeX < 0 ? 1 + swipeX / 230 : 1}}" data-id="{{item.id}}" data-bind-tap="openDetail" data-bind-touchstart="touchStart" data-bind-touchmove="touchMove" data-bind-touchend="touchEnd" data-bind-touchcancel="touchCancel" role="button" tabindex="0" aria-label="{{item.title}}，打开详情">
+      <div class="face-cover cover-{{item.coverStyle || 'paper'}} {{item.levelColor}}"><img  data-hidden="{{!item.image}}" src="{{item.image}}" mode="aspectFill" data-id="{{item.id}}" data-bind-error="imageError"><img  class="animal-frame" data-hidden="{{item.coverStyle !== 'lamb' && item.coverStyle !== 'cat' && item.coverStyle !== 'dog'}}" src="{{item.coverStyle === 'lamb' || item.coverStyle === 'cat' || item.coverStyle === 'dog' ? '/assets/cover-frames/' + item.coverStyle + '.webp' : ''}}" mode="aspectFit" aria-data-hidden="true"><span data-hidden="{{!!item.image}}" class="kaomoji">{{feedbackId === item.id ? feedbackFace : item.face}}</span></div>
+      <div class="row-copy"><span class="row-title">{{item.title}}</span><div class="row-meta"><span class="kind-label">{{item.kind === 'task' ? '倒计时' : '习惯'}}</span><span>{{item.kind === 'task' ? '1 币 / 分钟' : item.rateText+' 币 / 次'}}</span></div><span class="row-count">{{item.pinned ? '置顶 · ' : ''}}坚定 {{item.completed}} 次{{item.kind === 'task' ? ' · '+item.minutes+'分钟' : ''}}</span></div>
+      <button class="row-more" data-noswipe="1" data-id="{{item.id}}" data-catch-tap="openDetail" aria-label="编辑{{item.title}}">⋮</button>
+     </div>
+    </div>
+   </div>
+   <div class="empty" data-hidden="{{items.length > 0}}"><span>( ˘͈ ᵕ ˘͈ )</span><span>这里还空着，添加一件你想坚持的小事。</span><button data-bind-tap="add">添加音乐</button></div>
+   <div class="swipe-hint"><span>← 没关系没关系</span><span>太好了 →</span></div>
+
+  </div>
+  <div class="ledger-view" data-hidden="{{tab !== 'ledger'}}">
+   <div class="balance-block"><span class="muted">我的硬币</span><span class="balance-number">{{balance}}</span><div class="today-line"><span>今日赚币 <span class="positive">+{{todayPlus}} 币</span></span><span>今日花销 ¥{{todaySpent}} · 扣 {{todayMinus}} 币</span><span data-hidden="{{todayLegacyPlus === '0.00' && todayLegacyMinus === '0.00'}}">旧手记硬币 +{{todayLegacyPlus}} / −{{todayLegacyMinus}} 币</span></div></div>
+   <button class="ledger-add" data-bind-tap="manual">＋ 记一笔花销</button>
+   <div class="ledger-heading"><div class="ledger-title"><span>硬币流水</span><button class="purpose-button" data-bind-tap="ledgerHelp" aria-label="硬币流水有什么用"><div class="purpose-mark" aria-data-hidden="true"><span>?</span></div></button></div><button data-hidden="{{!canUndo}}" data-bind-tap="undo">撤销最近一笔</button></div>
+   <div data-for="{{entries}}"  class="ledger-row {{item.undone ? 'undone' : ''}}"><div><span class="entry-title">{{item.title}}</span><span class="entry-meta" data-hidden="{{!item.expenseText}}">{{item.expenseText}}</span><span class="entry-meta">{{item.label}}{{item.undone ? ' · 已撤销' : ''}} · {{item.time}}</span></div><span class="entry-amount {{item.cents > 0 ? 'positive' : ''}}">{{item.signed}}</span></div>
+   <div class="empty" data-hidden="{{entries.length > 0}}"><span>(｡･ω･｡)</span><span>还没有流水。完成一个习惯，记下第一枚硬币。</span></div>
+   <span class="local-note">纯虚拟硬币 · 只保存在本机</span>
+  </div>
+ </div>
+ <div class="global-error" data-hidden="{{!error || !!modal}}"><span>{{error}}</span><button data-bind-tap="retry">重试</button></div>
+ <div class="toast toast-{{toastTone}}" data-hidden="{{!toast}}" aria-live="polite">{{toast}}<button data-hidden="{{!canUndo}}" data-bind-tap="undo">撤销</button></div>
+ <div data-for="{{celebrations}}"  class="celebration-layer" data-started-at="{{item.at}}" aria-data-hidden="true"><div class="burst-core"></div><div class="sticker-reward"><img  src="../miniprogram/assets/time-stickers/celebrate.png" mode="aspectFit"><span>太好了</span></div><div data-for="{{burstParticles}}"  class="burst-particle {{item.dot ? 'burst-dot' : ''}}" style="--dx:{{item.x}}px;--dy:{{item.y}}px;--sx:{{item.softX}}px;--sy:{{item.softY}}px;--angle:{{item.angle}}deg;--delay:{{item.delay}}ms;background:{{item.color}}"></div></div>
+ <span class="coin-gain" data-hidden="{{!gain}}">{{gain}}</span>
+ <div class="active-timer" aria-data-hidden="{{!!modal}}" data-hidden="{{!active}}" data-bind-tap="timerDetail" role="button" tabindex="0" aria-label="打开当前倒计时"><div class="timer-top"><span class="timer-title">{{active ? active.title : ''}}</span><span class="timer-clock">{{active && active.ready ? '领取硬币' : active ? active.clock : ''}}</span></div><div class="timer-track"><div style="width:{{active ? active.percent : 0}}%"></div></div></div>
+ <div class="bottom-nav primary-nav" aria-data-hidden="{{!!modal}}"><button data-tab="coin" data-bind-tap="nav" aria-label="抛币"><img  class="nav-symbol" src="../miniprogram/assets/nav-icons/coin.svg" mode="aspectFit" aria-data-hidden="true" ><span>抛币</span></button><button data-tab="turn" data-bind-tap="nav" aria-label="翻篇水面"><img  class="nav-symbol" src="../miniprogram/assets/nav-icons/turn.svg" mode="aspectFit" aria-data-hidden="true"><span>翻篇水面</span></button><button class="current" aria-current="page" data-tab="habits" data-bind-tap="nav" aria-label="时间歌单"><img  class="nav-symbol" src="../miniprogram/assets/nav-icons/heart-active.svg" mode="aspectFit" aria-data-hidden="true" ><span>时间歌单</span></button>
+  <button data-tab="focus" data-bind-tap="nav"><img  class="nav-symbol" src="../miniprogram/assets/nav-icons/focus.svg" mode="aspectFit" aria-data-hidden="true"><span>关注</span></button>
+</div>
+ <div class="sheet-mask" data-hidden="{{!modal}}" data-bind-tap="close"><div class="sheet" data-catch-tap="stop" role="dialog" aria-modal="true"><div class="sheet-grip"></div><button class="close-button" data-bind-tap="close" aria-label="关闭">×</button>
+  <div data-hidden="{{modal !== 'edit'}}"><span class="sheet-title">{{form.id ? '编辑这件小事' : '添加一个我喜欢的自己'}}</span><div class="segmented"><button class="{{form.kind === 'habit' ? 'chosen' : ''}}" data-value="habit" data-bind-tap="kind">单次习惯</button><button class="{{form.kind === 'task' ? 'chosen' : ''}}" data-value="task" data-bind-tap="kind">倒计时任务</button></div>
+   <span class="field-label">{{form.kind === 'task' ? '角色扮演 · 进入状态' : '如果—就 · 养成习惯'}}</span>
+   <div class="identity-input" data-hidden="{{form.kind !== 'task'}}"><span>像我这样</span><input  value="{{form.middle}}" data-field="middle" data-bind-input="field" placeholder="专注写完这一页" maxlength="64" aria-label="中间想扮演的动作"><span>的人</span></div>
+   <div class="identity-input" data-hidden="{{form.kind !== 'habit'}}"><span>还记得你说</span><input  value="{{form.middle}}" data-field="middle" data-bind-input="field" placeholder="如果打开手机想刷短视频，就先做10个俯卧撑" maxlength="64" aria-label="如果就习惯计划"></div>
+   <span class="form-note" data-hidden="{{form.kind !== 'task'}}">把这轮倒计时当成一次角色扮演实验，演好正在做这件事的自己。</span>
+   <span class="form-note" data-hidden="{{form.kind !== 'habit'}}">用「如果……就……」设定自动反应，比如：如果到整点了，就喝一杯水。</span>
+   <span class="identity-preview">{{form.preview}}</span>
+   <div class="form-columns"><div data-hidden="{{form.kind === 'task'}}"><span class="field-label">单次奖励 · 最高5硬币</span><input  class="text-input" type="number" step="any" value="{{form.rate}}" data-field="rate" data-bind-input="field" aria-label="奖励单价"></div><div data-hidden="{{form.kind !== 'task'}}"><span class="field-label">倒计时 · 分钟</span><input  class="text-input" type="number" step="any" value="{{form.minutes}}" data-field="minutes" data-bind-input="field" aria-label="倒计时分钟"></div></div>
+   <span class="field-label">重要程度与封面</span><div class="level-options"><button data-for="{{levels}}"  class="level-option {{item.color}} {{form.importance === item.value ? 'selected' : ''}}" data-value="{{item.value}}" data-bind-tap="importance">{{item.label}}</button></div>
+   <div class="cover-editor"><div class="face-cover cover-{{form.coverStyle || 'paper'}} {{form.importance === 1 ? 'red' : form.importance === 2 ? 'yellow' : form.importance === 3 ? 'blue' : 'green'}}"><img  data-hidden="{{!form.image}}" src="{{form.image}}" mode="aspectFill" data-id="form" data-bind-error="imageError"><img  class="animal-frame" data-hidden="{{form.coverStyle !== 'lamb' && form.coverStyle !== 'cat' && form.coverStyle !== 'dog'}}" src="{{form.coverStyle === 'lamb' || form.coverStyle === 'cat' || form.coverStyle === 'dog' ? '/assets/cover-frames/' + form.coverStyle + '.webp' : ''}}" mode="aspectFit" aria-data-hidden="true"><span data-hidden="{{!!form.image}}" class="kaomoji">{{form.face}}</span></div><div class="face-actions"><button class="text-action" data-bind-tap="faceLibrary">选颜文字</button><button class="text-action" data-bind-tap="shuffleFace">随机换一个</button></div><button class="text-action" data-bind-tap="chooseImage">自选图片</button></div><div class="face-library" data-hidden="{{!facePicker}}" role="group" aria-label="颜文字库"><button data-for="{{faces}}"  class="face-choice {{form.face === item ? 'selected' : ''}}" data-face="{{item}}" data-bind-tap="chooseFace" aria-label="选择颜文字{{item}}">{{item}}</button></div><div class="cover-styles"><button data-value="paper" data-bind-tap="coverStyle" class="{{form.coverStyle === 'paper' ? 'selected' : ''}}">柔纸封面</button><button data-value="stamp" data-bind-tap="coverStyle" class="{{form.coverStyle === 'stamp' ? 'selected' : ''}}">邮票边框</button><button data-value="outline" data-bind-tap="coverStyle" class="{{form.coverStyle === 'outline' ? 'selected' : ''}}">留白线框</button><button data-for="{{animalFrames}}"  data-value="{{item.id}}" data-bind-tap="coverStyle" class="animal-style {{form.coverStyle === item.id ? 'selected' : ''}}"><img  src="../miniprogram/assets/cover-frames/{{item.id}}.webp" mode="aspectFit" aria-data-hidden="true">{{item.label}}</button></div><span class="form-note">只换边框，保留你选的图片或颜文字。</span>
+   <span class="form-note">{{form.kind === 'task' ? '超过半程、做完就结算。到点忘关时验收一半。' : '每次做到都可以记一次；放弃不扣硬币。'}}</span><button class="primary" data-bind-tap="save">保存这件小事</button>
+  </div>
+  <div data-hidden="{{modal !== 'detail'}}"><span class="sheet-title">{{detail ? detail.title : ''}}</span><div class="detail-stats"><div><span>{{detail ? detail.completed : 0}}</span><span>坚定 / 完成</span></div><div><span>{{detail ? detail.abandoned : 0}}</span><span>放弃</span></div><div><span>{{detail ? detail.earned : 0}}</span><span>获得硬币</span></div></div><span class="detail-price" data-hidden="{{!detail || detail.kind === 'task'}}">{{detail ? detail.rate : 0}} 硬币 / 次</span><div class="timer-guide" data-hidden="{{!detail || detail.kind !== 'task'}}"><span class="timer-guide-title">练习感知时间 · 把主观生命拉长</span><span>当你全神贯注并主动感知流逝，主观时间会变长，仿佛生命也变多了。先留一点余量，记得在到点前回来结算，锻炼对时间的掌控感。</span><span class="timer-plan">本轮 {{detail ? detail.minutes : 0}} 分钟 · 已为您算好本轮规则</span><div class="timer-example"><span class="timer-example-title">本轮 {{detail ? detail.minutes : 0}} 分钟结算表</span><div class="timer-example-row"><span>不足 {{detail ? detail.minutes / 2 : 0}} 分钟（&lt; 50%）</span><span>暂不计币 · 0 币</span></div><div class="timer-example-row"><span>{{detail ? detail.minutes / 2 : 0}} ~ {{detail ? detail.minutes - 1 : 0}} 分钟内结算</span><span>拿满全部 · 1 分钟 1 币</span></div><div class="timer-example-row"><span>满 {{detail ? detail.minutes : 0}} 分钟后才结算</span><span>只能结算 50% · {{detail ? Math.floor(detail.minutes / 2) : 0}} 币</span></div></div><span class="timer-example-result">例如第 {{detail ? detail.minutes - 1 : 0}} 分钟点「庆祝胜利」 → {{detail ? detail.minutes - 1 : 0}} 枚硬币</span></div><div class="detail-actions"><button data-bind-tap="edit">编辑</button><button data-bind-tap="pin">{{detail && detail.pinned ? '取消置顶' : '置顶'}}</button><button data-delta="-1" data-bind-tap="move">上移</button><button data-delta="1" data-bind-tap="move">下移</button></div><button class="primary" data-hidden="{{!detail || detail.kind !== 'task' || !!active}}" data-bind-tap="start">开始倒计时</button><button class="primary" data-hidden="{{!active || !detail || active.itemId !== detail.id || (!active.ready && active.rule !== 'time-awareness')}}" data-bind-tap="timerDetail">查看本轮计时</button><button class="danger-action" data-hidden="{{!active || !detail || active.itemId !== detail.id}}" data-bind-tap="abandonTask">放弃本轮 · 不扣硬币</button><span class="form-note" data-hidden="{{!active || !detail || active.itemId === detail.id}}">当前已有一项任务，处理后再开始下一项。</span><span class="form-note" data-hidden="{{!detail || detail.kind !== 'habit'}}">回到列表，右滑记一次做到，左滑记一次放弃。</span></div>
+  <div data-hidden="{{modal !== 'filter'}}"><span class="sheet-title">只看我想看的</span><span class="field-label">类型</span><div class="chip-group"><button class="chip {{!filter.kind ? 'selected' : ''}}" data-field="kind" data-value="" data-bind-tap="filter">全部</button><button class="chip {{filter.kind === 'habit' ? 'selected' : ''}}" data-field="kind" data-value="habit" data-bind-tap="filter">习惯</button><button class="chip {{filter.kind === 'task' ? 'selected' : ''}}" data-field="kind" data-value="task" data-bind-tap="filter">倒计时任务</button></div><span class="field-label">重要程度</span><div class="chip-group"><button class="chip {{!filter.importance ? 'selected' : ''}}" data-field="importance" data-value="" data-bind-tap="filter">全部</button><button data-for="{{levels}}"  class="chip {{filter.importance == item.value ? 'selected' : ''}}" data-field="importance" data-value="{{item.value}}" data-bind-tap="filter">{{item.label}}</button></div><button class="primary" data-bind-tap="close">看筛选结果</button></div>
+  <div data-hidden="{{modal !== 'recommend'}}"><span class="sheet-title">一个可以喜欢的自己</span><span class="recommend-face">(๑•̀ㅂ•́)و</span><span class="recommend-title">{{recommendation ? recommendation.title : ''}}</span><span class="form-note">先改成适合自己的奖励和封面</span><button class="primary" data-bind-tap="adopt">我想试试这个习惯</button><button class="secondary" data-bind-tap="random">再看看另一个</button></div>
+  <div data-hidden="{{modal !== 'expense'}}"><span class="sheet-title">记一笔花销</span><span class="field-label">实际花销 · 元</span><input  class="text-input" type="number" step="any" value="{{manualAmount}}" data-field="manualAmount" data-bind-input="manualField" aria-label="实际花销金额"><span class="field-label">日期 · 年-月-日</span><input  class="text-input" value="{{expenseDate}}" data-field="expenseDate" data-bind-input="manualField" placeholder="2026-11-17" maxlength="10" aria-label="花销日期"><span class="field-label">备注</span><input  class="text-input" value="{{manualNote}}" data-field="manualNote" data-bind-input="manualField" placeholder="比如午餐、地铁、买花" maxlength="70" aria-label="花销备注"><span class="form-note">1元花销扣1硬币。余额不足也如实记录，负数只是虚拟进度。</span><button class="primary" data-bind-tap="saveManual">记录花销并扣硬币</button></div>
+  <div class="benchmark-panel" data-hidden="{{modal !== 'benchmark'}}">
+   <span class="sheet-title">时间基准算盘</span><span class="benchmark-lead">1 分钟 = 1 元</span>
+   <div class="benchmark-grid">
+    <div class="benchmark-stat"><span class="benchmark-number">{{benchmark.yuanPerHour}}</span><span class="benchmark-unit">元 / 小时</span></div>
+    <div class="benchmark-stat"><span class="benchmark-number">{{benchmark.awareHoursPerDay}}</span><span class="benchmark-unit">小时 / 天</span></div>
+    <div class="benchmark-stat"><span class="benchmark-number">{{benchmark.workdays}}</span><span class="benchmark-unit">工作日 / 年</span></div>
+   </div>
+   <span class="form-note">扣除法定节假日后，每年约有 {{benchmark.workdays}} 个工作日。按每天 8 小时、每小时 60 元估算，年收入基准约为 {{benchmarkAnnual}} 元。</span>
+   <span class="form-note">如果你希望年收入达到 {{benchmarkAnnual}} 元或更高，我们可以一起用「1 分钟 = 1 元」作为自律时间单价。</span>
+   <span class="form-note">每次结束计时，你都能马上看到这段时间折算了多少。这样对自己投入的每一分钟更有实感，也能更快得到明确反馈。</span>
+   <div class="benchmark-convert">
+    <span class="field-label">按目标年收入换算（选填）</span>
+    <input  class="text-input" type="number" step="any" data-field="targetAnnual" value="{{targetAnnual}}" data-bind-input="benchmarkField" placeholder="输入金额（元）" aria-label="目标年收入（元）">
+    <div class="target-result" data-hidden="{{!targetMinute}}" aria-live="polite">约 <span class="target-minute">{{targetMinute}}</span> 元 / 分钟</div>
+   </div>
+  </div>
+  <div data-hidden="{{modal !== 'help'}}"><span class="sheet-title">这些硬币有什么用？</span><span class="help-copy">做习惯、完成任务赚硬币，每天如实记下花销，按1元扣1硬币。
+
+保住并积累当前余额，可以在抛币页逐档解锁更多皮肤；达到门槛不扣币，已经解锁的永久保留。
+
+花销超过余额也照实记，负数只是虚拟进度，不是实际欠款。</span><button class="primary" data-bind-tap="close">知道了</button></div>
+  <div data-hidden="{{modal !== 'timer-settlement'}}">
+   <span class="sheet-title">{{active && active.ready ? '没关系的' : '这一段用了多久'}}</span>
+   <div class="timer-guide">
+    <span class="timer-guide-title">{{active && active.ready ? '倒计时已结束' : '剩余 '+(active ? active.clock : '')}}</span>
+    <span>{{active && active.ready ? '本轮按计划时长的一半验收。' : active && active.percent > 50 ? '已经过半。做完就可以结算。' : '超过半程后，可以回来结算。'}}</span>
+    <span data-hidden="{{!active || (!active.ready && active.percent <= 50)}}">本轮可领取 {{reward}} 硬币</span>
+   </div>
+   <button class="primary" data-disabled="{{!active || (!active.ready && active.percent <= 50)}}" data-bind-tap="claim">{{active && active.ready ? '验收一半' : '庆祝胜利'}}</button>
+   <button class="secondary" data-hidden="{{!active || active.ready}}" data-bind-tap="close">继续计时</button>
+  </div>
+  <div data-hidden="{{modal !== 'claim'}}"><span class="sheet-title">这一段，你投入了多少？</span><span class="claim-task">{{active ? active.title : ''}}</span><span class="attention-number">{{attention}}<span>%</span></span><input type="range"  data-field="attention" min="0" max="100" step="1" value="{{attention}}" data-bind-input="attention" data-bind-change="attention" activeColor="#879475" backgroundColor="#d9cbb8" aria-label="本轮注意力百分比"><div class="slider-labels"><span>心不在焉</span><span>全心投入</span></div><span class="form-note">由你确认，无需达到某个分数。</span><span class="claim-formula">{{active ? active.rate : 0}} 币/小时 × ({{active ? active.durationMs / 60000 : 0}} ÷ 60) 小时 × {{attention}}%</span><button class="primary" data-bind-tap="claim">确认领取 {{reward}} 硬币</button></div>
+  <div class="sheet-error" data-hidden="{{!error}}" aria-live="assertive">{{error}}</div>
+ </div></div>
+</div>
+</template><script src="../miniprogram/utils/coin-unlocks.js"></script><script src="../miniprogram/utils/stage-background.js"></script><script src="../miniprogram/utils/coin-workshop.js"></script><script src="../miniprogram/utils/focus-store.js"></script><script src="../miniprogram/utils/habit-store.js"></script><script src="../miniprogram/utils/turn-page-store.js"></script><script src="../miniprogram/utils/habit-controller.js"></script><script src="../miniprogram/utils/praise-player.js"></script><script src="./composition-guard.js"></script><script src="./habits.js"></script></body></html>

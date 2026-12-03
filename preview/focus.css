@@ -1,0 +1,219 @@
+.primary-nav > button {
+  flex: 1 1 0;
+  min-width: 0 !important;
+  width: 0 !important;
+  margin: 0;
+  padding-left: 0;
+  padding-right: 0;
+  white-space: nowrap;
+}
+.primary-nav > button > span { display: block; white-space: nowrap; }
+
+body { background: #f7f1e8; color: #483a32; }
+.focus-page {
+  box-sizing: border-box;
+  max-width: 480px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 0 16px calc(87px + env(safe-area-inset-bottom));
+  background: #f7f1e8;
+  color: #483a32;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.focus-page button {
+  box-sizing: border-box;
+  min-width: 0 !important;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.focus-page button::after { border: 0; }
+.focus-page button[disabled] { opacity: .48; }
+.focus-head { padding: 22px 0 18px; }
+.focus-heading, .focus-summary, .focus-profile, .focus-bio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.focus-title, .focus-name, .dialog-title, .quote {
+  font-family: "Songti SC", "STSong", "SimSun", serif;
+  font-weight: 600;
+}
+.focus-title { font-size: 32px; }
+.focus-heading .help-button, .focus-dialog .dialog-close {
+  width: 44px;
+  min-height: 44px;
+  border: 1px solid #d8c7b6;
+  border-radius: 50%;
+  color: #854741;
+  font-size: 19px;
+}
+.focus-summary {
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #716158;
+  padding: 14px 0 12px;
+  font-variant-numeric: tabular-nums;
+}
+.balance { color: #854741; font-size: 18px; font-weight: 600; }
+.focus-head .add-focus, .focus-dialog .save-focus {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  border-radius: 11px;
+  background: #9e5750;
+  color: #fffaf2;
+  font-weight: 600;
+}
+.focus-card {
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1px solid #e2d5c6;
+  border-radius: 14px;
+  background: #fffaf2;
+}
+.focus-profile .avatar {
+  position: relative;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #ecd9cb;
+  color: #854741;
+  font-size: 21px;
+}
+.avatar img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.focus-identity { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.focus-name { display: block; font-size: 18px; line-height: 1.3; }
+.focus-kind {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  color: #854741;
+  background: #f2e3d9;
+  font-size: 11px;
+}
+.focus-kind.investment { color: #425c4e; background: #e7ece2; }
+.focus-profile .follow-toggle {
+  min-height: 42px;
+  flex-shrink: 0;
+  padding: 0 8px;
+  border: 1px solid #d8aa9f;
+  border-radius: 8px;
+  color: #854741;
+  white-space: nowrap;
+}
+.focus-profile .followed { border-color: #e4d8c9; color: #6c5a50; }
+.focus-bio { align-items: flex-start; margin: 8px 0; font-size: 13px; line-height: 1.55; }
+.focus-bio > span { min-width: 0; padding-top: 7px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.focus-bio button { flex: none; min-height: 34px; color: #854741; font-size: 12px; }
+.focus-stats { display: flex; flex-wrap: wrap; gap: 5px 12px; color: #716158; font-size: 12px; }
+.focus-actions, .focus-sort { display: flex; gap: 6px; margin-top: 9px; }
+.focus-actions button, .focus-sort button, .kind-options button {
+  flex: 1 1 0;
+  min-height: 40px;
+  border-radius: 8px;
+  background: #f3e9dd;
+  color: #483a32;
+  white-space: nowrap;
+}
+.focus-sort { border-top: 1px solid #eee1d1; padding-top: 6px; }
+.focus-sort button { min-height: 34px; background: transparent; font-size: 12px; }
+.focus-nav {
+  position: fixed;
+  z-index: 5;
+  left: 10px;
+  right: 10px;
+  bottom: calc(9px + env(safe-area-inset-bottom));
+  margin: auto;
+  max-width: 460px;
+  padding: 5px;
+  display: flex;
+  border: 1px solid #d1c4aa;
+  border-radius: 16px;
+  background: #f5efe1;
+  box-shadow: 0 5px 18px #58412c22;
+}
+.focus-nav button {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 44px;
+  border-radius: 12px;
+  color: #655e51;
+  font-size: 11px;
+}
+.focus-nav .current { background: #9e5750; color: #fffaf2; }
+.focus-nav .nav-symbol { display: block; width: 20px; height: 20px; flex: none; }
+.focus-shade {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: #483a3266;
+}
+.focus-dialog {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 25px 18px 20px;
+  border: 1px solid #e1cfbc;
+  border-radius: 17px;
+  background: #fffaf2;
+}
+.focus-dialog .dialog-close { position: absolute; top: 7px; right: 8px; border: 0; }
+.dialog-title, .quote { display: block; margin: 0 37px 10px 0; font-size: 18px; line-height: 1.55; }
+.quote { color: #854741; }
+.help-copy { display: block; margin: 14px 0 0; font-size: 14px; line-height: 1.65; }
+.focus-label { display: block; padding: 7px 0; font-size: 13px; }
+.focus-input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 44px;
+  padding: 10px;
+  border: 1px solid #dbcbb8;
+  border-radius: 8px;
+  background: #fffdf8;
+  color: #483a32;
+  font: inherit;
+}
+.focus-textarea { height: 82px; }
+.kind-options { display: flex; gap: 8px; }
+.kind-options .chosen { background: #e6cec1; color: #633b34; font-weight: 600; }
+.focus-dialog .save-focus { margin-top: 14px; }
+.form-error, .focus-error { color: #7d3129; font-size: 13px; line-height: 1.45; }
+.form-error { display: block; margin-top: 8px; }
+.focus-error {
+  position: fixed;
+  z-index: 6;
+  left: 16px;
+  right: 16px;
+  bottom: calc(73px + env(safe-area-inset-bottom));
+  max-width: 421px;
+  margin: auto;
+  padding: 12px;
+  border: 1px solid #e2bead;
+  border-radius: 10px;
+  background: #fff1e8;
+  pointer-events: none;
+  box-shadow: 0 4px 14px #58412c26;
+}
+
+body{margin:0}*{box-sizing:border-box}[hidden]{display:none!important}button{font:inherit;cursor:pointer}textarea{resize:vertical}

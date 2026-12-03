@@ -1,0 +1,192 @@
+.primary-nav > button {
+  flex: 1 1 0;
+  min-width: 0 !important;
+  width: 0 !important;
+  margin: 0;
+  padding-left: 0;
+  padding-right: 0;
+  white-space: nowrap;
+}
+.primary-nav > button > span { display: block; white-space: nowrap; }
+
+body{background:#DDE9E6;color:#354F50;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;}button{font:inherit;border:0;}button::after{border:none;}button[disabled]{opacity:.4;}[hidden]{display:none!important;}
+.page{--lift:-28vh;--duration:1850ms;--start-angle:0deg;--end-angle:2160deg;--launch-x:0px;--launch-y:0px;position:relative;isolation:isolate;overflow:hidden;height:100vh;height:100svh;min-height:530px;max-width:480px;margin:auto;background:linear-gradient(#C4E8ED 0%,#E4EFDC 58%,#DED4BA 60%,#EDE8DB 100%);}
+.landscape{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;transition:transform 1600ms cubic-bezier(.2,.6,.2,1);}.atmosphere{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,#EDF9F85C,#FFFDF500 37%,#F7F3E700 70%,#F7F3E780);pointer-events:none;}.topline{position:absolute;top:calc(15px + env(safe-area-inset-top));left:18px;right:14px;display:flex;align-items:center;justify-content:space-between;z-index:10;}.wordmark{font-size:12.5px;letter-spacing:1.5px;}.settings{display:flex;gap:6px;}.quiet{font-size:10px;background:#FFFFFF60;border:1px solid #FFFFFF60;border-radius:15px;padding:6px 8px;color:#58706A;margin:0;line-height:1.2;}
+.intro{position:absolute;top:13%;left:12px;right:12px;text-align:center;z-index:5;pointer-events:none;transition:opacity 200ms;}.title{display:block;font-family:"Songti SC","STSong","SimSun",serif;font-size:23px;font-weight:500;letter-spacing:1px;}.subtitle{display:block;font-size:11.5px;color:#65817A;margin-top:10px;}
+.mapping{position:absolute;top:25%;left:13px;right:13px;z-index:5;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 6px;background:#FFFFFF80;border:1px solid #FFFFFF70;border-radius:12px;backdrop-filter:blur(10px);}.mapping-item{display:flex;align-items:center;gap:6px;}.mini-coin{position:relative;overflow:hidden;width:34px;height:34px;border-radius:50%;flex-shrink:0;background:#D7C49A;}.map-name{display:block;font-size:11.5px;color:#45594B;}.map-note{display:block;font-size:9.5px;color:#7D8A77;margin-top:3px;}.map-divider{width:1px;height:22px;background:#718C6030;}
+.scene{position:absolute;inset:0;perspective:800px;}.coin-position{position:absolute;top:54%;left:50%;width:175px;height:175px;margin:-87.5px 0 0 -87.5px;perspective:800px;z-index:4;pointer-events:none;}.coin-lift{width:100%;height:100%;transform-style:preserve-3d;}.coin{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(0deg);}.coin.face-back{transform:rotateX(180deg);}.coin-face,.edge{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;overflow:hidden;background:#C4A573;}.coin-front{transform:translateZ(3.5px);}.coin-back{transform:rotateX(180deg) translateZ(3.5px);}.edge{backface-visibility:visible;background:repeating-linear-gradient(90deg,#8F744A 0 1.5px,#DCC794 2px 3px);}.edge-one{transform:translateZ(-1.5px);}.edge-two{transform:translateZ(0);}.edge-three{transform:translateZ(1.5px);}.sprite{position:absolute;width:251%;height:167.32%;max-width:none;pointer-events:none;}.fallback{display:flex;align-items:center;justify-content:center;height:100%;font-size:20px;color:#493D29;}
+.shadow{position:absolute;top:calc(54% + 97.5px);left:28%;width:44%;height:14px;border-radius:50%;background:#67552F;filter:blur(6px);opacity:.27;z-index:2;}.gesture-zone{position:absolute;z-index:8;top:calc(54% - 95px);left:calc(50% - 95px);width:190px;height:205px;border-radius:50%;touch-action:none;user-select:none;cursor:grab;outline-offset:6px;}.flying .gesture-zone{pointer-events:none;}.charging .gesture-zone{cursor:grabbing;}.charging .coin-lift{transition:none;}
+.instruction{position:absolute;z-index:9;left:10px;right:10px;bottom:calc(7% + env(safe-area-inset-bottom));text-align:center;pointer-events:none;color:#465942;text-shadow:0 1px 8px #FFFFFF90;}.instruction-main{display:block;font-size:14.5px;letter-spacing:1px;line-height:1.5;}.instruction-note{display:block;font-size:10.5px;color:#7C8974;margin-top:7px;}.charging .instruction-main{color:#735C24;}.flying .intro{opacity:0;}.flying .mapping{opacity:0;}
+.flying .coin-lift{animation:flight var(--duration) linear both;}.flying .coin{animation:spin var(--duration) cubic-bezier(.12,.35,.45,1) both;}.flying .shadow{animation:shadow var(--duration) linear both;}
+@keyframes flight{0%{transform:translate(var(--launch-x),var(--launch-y)) scale(.96);}35%{transform:translateY(var(--lift)) scale(.7);}47%{transform:translateY(var(--lift)) scale(.69);}77%{transform:translateY(6px) scale(1.02,.96);}86%{transform:translateY(-12px);}94%{transform:translateY(2px);}100%{transform:translateY(0);}}
+@keyframes spin{0%{transform:rotateX(var(--start-angle));}77%,100%{transform:rotateX(var(--end-angle));}}
+@keyframes shadow{0%,100%{opacity:.27;transform:scale(1);}40%{opacity:.04;transform:scale(.4);}77%{opacity:.3;transform:scale(1.12);}}
+@keyframes swipe{0%,15%{opacity:0;transform:translateY(10px);}28%,52%{opacity:.85;transform:translateY(0) scale(.97);}80%,100%{opacity:0;transform:translateY(-62.5px);}}
+.gentle .finger-guide{animation:none;opacity:.6;}.gentle.flying .coin-lift{animation:soft 500ms ease both;}.gentle.flying .coin,.gentle.flying .shadow{animation:none;}@keyframes soft{50%{opacity:.25;}}
+@media(prefers-reduced-motion:reduce){.finger-guide{animation:none;}.landscape{transition:none;}.flying .shadow{animation:none!important;}}
+@media(max-height:650px){.intro{top:13%;}.title{font-size:20px;}.subtitle{margin-top:6px;}.mapping{top:25%;padding:6px 4px;gap:6px;}.mini-coin{width:29px;height:29px;}.map-name{font-size:10.5px;}.map-note{font-size:8.5px;}.coin-position{width:150px;height:150px;margin:-75px 0 0 -75px;}.shadow{top:calc(54% + 82.5px);}.instruction{bottom:5%;}.instruction-main{font-size:13px;}.instruction-note{margin-top:4px;}}
+.power-wrap{right:10px;width:32px;padding:8px 4px 5px;border:1px solid #FFFFFFA0;border-radius:20px;background:#F7FCEDC9;backdrop-filter:blur(8px);}.power-label{color:#486746;margin-left:0;}.power-plus{color:#486746;}.power-track{background:#CAD4B880;}
+
+/* Tactile composition: one direct manipulation surface, hand and nearby feedback. */
+.atmosphere{background:linear-gradient(180deg,#EDFAF5A6,#FFFFFF08 42%,#F7F3E730 65%,#F7F3E7F0);}.landscape{filter:saturate(.78);}
+.coin-position{width:150px;height:150px;margin:-75px 0 0 -75px;}.gesture-zone{top:calc(54% - 85px);left:calc(50% - 87.5px);width:175px;height:175px;}.shadow{display:none;}
+.real-hand{position:absolute;top:calc(54% - 60px);left:calc(50% - 135px);width:270px;height:270px;z-index:3;pointer-events:none;filter:drop-shadow(0 5px 5px #49391720);}.hand-frame{position:absolute;inset:0;overflow:hidden;transition:opacity 90ms;}.hand-frame .hand-atlas{position:absolute;top:0;left:0;width:200%;height:100%;max-width:none;}.hand-release .hand-atlas{left:-100%;}.hand-release{opacity:0;}.pose-release .hand-release{opacity:1;}.pose-release .hand-grip{opacity:0;}.flying .real-hand{animation:hand-toss var(--duration) ease both;}.charging .real-hand{transform:translateY(3px) rotate(-3deg);transition:transform 150ms;}
+.power-wrap{position:absolute;top:calc(54% - 117.5px);left:calc(50% - 57.5px);right:auto;width:115px;padding:0;border:0;background:transparent;z-index:7;text-align:center;}.power-label{display:block;font-size:11px;color:#465942;margin-bottom:6px;}.power-track{height:4px;width:90px;margin:auto;border-radius:6px;background:#7E957A30;overflow:hidden;}.power-fill{width:100%;height:100%;background:#D4AD50;transform-origin:left;transition:transform 40ms linear;}.charged .power-fill{background:#B58C2F;}.charge-ring{position:absolute;top:calc(54% - 80px);left:calc(50% - 80px);width:160px;height:160px;border:1px solid #FFE49A;border-radius:50%;z-index:3;box-shadow:0 0 17.5px #FFE49A50;pointer-events:none;}
+.swipe-cue{position:absolute;top:calc(54% - 115px);left:calc(50% - 7.5px);font-size:20px;color:#547360;animation:cue 2400ms ease-in-out infinite;}.instruction{bottom:calc(59px + env(safe-area-inset-bottom));}.instruction-main{font-size:13.5px;}.instruction-note{margin-top:4px;}.skin-entry{position:absolute;bottom:calc(12.5px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;white-space:nowrap;background:#FFFEF4C9;color:#4A6152;border:1px solid #FFFFFF;border-radius:25px;padding:5px 12px 5px 6px;line-height:1.2;font-size:12px;box-shadow:0 2.5px 12px #65774F10;z-index:10;}.skin-icon{position:relative;width:22px;height:22px;overflow:hidden;border-radius:50%;}.entry-arrow{margin-left:4px;}
+.skin-overlay{position:absolute;inset:0;z-index:30;}.sheet-backdrop{position:absolute;inset:0;background:#233B3659;backdrop-filter:blur(5px);}.skin-sheet{position:absolute;bottom:0;left:0;right:0;padding:9px 16px calc(20px + env(safe-area-inset-bottom));background:#F6F8EF;border-radius:20px 20px 0 0;box-shadow:0 -10px 50px #24433420;}.sheet-handle{width:30px;height:3px;border-radius:5px;background:#BCCABD;margin:0 auto 13px;}.sheet-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}.sheet-title{display:block;font-family:"Songti SC","STSong","SimSun",serif;font-size:17.5px;}.sheet-note{display:block;font-size:11px;color:#7C8974;margin-top:6px;}.sheet-close{background:#E8EDE1;color:#52614F;border-radius:50%;width:29px;height:29px;line-height:25px;font-size:19px;margin:0;padding:0;}.skin-options{display:flex;gap:10px;}.skin-card{width:50%;padding:12px 5px 10px;background:#FFFFFF85;border:1px solid #E3E8DC;border-radius:13px;line-height:1.4;color:#425744;}.skin-card.selected{border-color:#829775;background:#ECF1DF;}.skin-preview{position:relative;overflow:hidden;width:75px;height:75px;border-radius:50%;margin:0 auto 9px;filter:drop-shadow(0 2.5px 3px #8F795330);}.skin-name,.skin-detail,.skin-state{display:block;}.skin-name{font-size:13px;}.skin-detail{font-size:10.5px;color:#7D8A77;margin-top:4px;}.skin-state{font-size:10.5px;margin-top:10px;color:#657F52;}
+@keyframes hand-toss{0%{transform:translateY(0) rotate(-3deg);}12%{transform:translateY(-13px) rotate(3deg);}45%,65%{transform:translateY(12px);}77%{transform:translateY(5px);}85%{transform:translateY(11px);}100%{transform:translateY(0);}}
+@keyframes cue{0%,30%,100%{opacity:.25;transform:translateY(5px);}65%{opacity:.8;transform:translateY(-6px);}}
+.gentle .swipe-cue{animation:none;}.gentle .real-hand{animation:none;}@media(prefers-reduced-motion:reduce){.swipe-cue,.real-hand{animation:none!important;}}
+@media(max-height:650px){.coin-position{width:130px;height:130px;margin:-65px 0 0 -65px;}.real-hand{width:240px;height:240px;left:calc(50% - 120px);}.instruction{bottom:56px;}.mapping{top:24%;}.skin-sheet{padding-top:6px;}.skin-preview{width:65px;height:65px;}}
+.real-hand{-webkit-mask-image:linear-gradient(#000 0%,#000 78%,transparent 100%);mask-image:linear-gradient(#000 0%,#000 78%,transparent 100%);}
+
+@media(max-height:650px){.real-hand{-webkit-mask-image:linear-gradient(#000 0%,#000 70%,transparent 94%);mask-image:linear-gradient(#000 0%,#000 70%,transparent 94%);}.instruction-main{font-size:12.5px;}}
+
+/* 0.2.4: a small coin held in one hand, hold and release. */
+.page{--rest-y:65%;}.topline{justify-content:flex-end;}.coin-position{top:var(--rest-y);width:82px;height:82px;margin:-41px 0 0 -41px;}.coin{filter:none;}.coin-front{transform:translateZ(2px);}.coin-back{transform:rotateX(180deg) translateZ(2px);}
+.real-hand{top:calc(var(--rest-y) - 95px);left:calc(50% - 135px);width:270px;height:270px;z-index:5;transform-origin:50% 80%;}.gesture-zone{top:calc(var(--rest-y) - 55px);left:calc(50% - 65px);width:130px;height:145px;}.charging .coin-lift{transform:translateY(4px) rotate(-4deg);transition:transform 180ms ease-out;}.charging .real-hand{transform:translateY(4px) rotate(-4deg);}.charge-ring{top:calc(var(--rest-y) - 49.5px);left:calc(50% - 49.5px);width:99px;height:99px;border:0;background:conic-gradient(#FFE5A0 var(--charge-angle),#FFFFFF24 0);-webkit-mask:radial-gradient(transparent 67%,#000 69%);mask:radial-gradient(transparent 67%,#000 69%);opacity:.9;z-index:6;box-shadow:none;}.charged .charge-ring{filter:drop-shadow(0 0 4px #FFD877);}
+.flying .coin-lift{animation:flight var(--duration) linear both;}.flying .coin{filter:none;animation:spin var(--duration) linear both;}
+@keyframes flight{0%{transform:translateY(4px) scale(1);animation-timing-function:cubic-bezier(.15,.58,.32,1);}38.5%{transform:translateY(var(--lift)) scale(.6);animation-timing-function:cubic-bezier(.68,0,.85,.42);}77%{transform:translateY(0) scale(1);animation-timing-function:ease-out;}84%{transform:translateY(3.5px) scale(1.01,.98);animation-timing-function:ease-in-out;}100%{transform:translateY(0) scale(1);}}
+@keyframes spin{0%{transform:rotateX(var(--start-angle)) rotateZ(-4deg);}77%,100%{transform:rotateX(var(--end-angle)) rotateZ(0);}}
+@keyframes hand-toss{0%{transform:translateY(4px) rotate(-4deg);}9%{transform:translateY(-7.5px) rotate(2deg);}35%,65%{transform:translateY(7.5px);}77%{transform:translateY(0);}84%{transform:translateY(3.5px);}100%{transform:translateY(0);}}
+.gentle.flying .coin-lift{animation:soft 500ms ease both;}.gentle.flying .coin{animation:none;}.gentle .real-hand{animation:none;}
+.coin-position{top:calc(var(--rest-y) - 18px);}.charge-ring{top:calc(var(--rest-y) - 67.5px);}
+
+
+/* Scrollable skin library; descriptions stay inside the existing sheet. */
+.skin-sheet{max-height:85vh;display:flex;flex-direction:column;}.skin-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow-y:auto;min-height:0;padding:2px 2px 8px;gap:12px 10px;overscroll-behavior:contain;}.skin-item{min-width:0;}.skin-card{width:100%;margin:0;}.skin-about{display:block;padding:5px 10px;margin:3px auto 0;background:transparent;color:#53674B;font-size:11.5px;line-height:1.6;min-height:36px;}.skin-info{overflow-y:auto;min-height:0;padding:0 2px 6px;}.info-back{margin:0 0 10px;padding:5px 0;text-align:left;font-size:12.5px;background:transparent;color:#53674B;}.info-title{display:block;font-size:17px;margin-bottom:14px;}.info-faces{display:flex;gap:10px;}.info-face{flex:1;min-width:0;text-align:center;font-size:11.5px;line-height:1.6;}.info-description{display:block;margin:14px 0;line-height:1.9;font-size:13px;color:#52614F;}.info-use{background:#536B4B;color:#fff;border-radius:20px;font-size:13.5px;padding:9px;line-height:1.4;}.skin-options[hidden],.skin-info[hidden]{display:none;}
+
+.hand-options{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;flex-shrink:0;}.hand-title{width:100%;font-size:11.5px;color:#53674B;}.hand-choice{font-size:11px;line-height:1.5;padding:6px 8px;margin:0;border-radius:12px;color:#52614F;background:#E8EDE1;}.hand-choice.active{background:#536B4B;color:white;}.hand-options[hidden]{display:none;}
+
+.real-hand{-webkit-mask-image:linear-gradient(#000 0%,#000 88%,transparent 100%);mask-image:linear-gradient(#000 0%,#000 88%,transparent 100%);}
+.face-note{position:absolute;top:calc(var(--rest-y) - 45px);left:calc(50% + 59px);width:77.5px;font-size:11px;line-height:1.8;letter-spacing:0.5px;color:#635C69;z-index:7;pointer-events:none;text-shadow:0 0.5px 2.5px #fff9;}
+
+.coin-face{background:#FAF6EE;}
+.edge{background:linear-gradient(90deg,#D8CFBF,#FFFCF4 45%,#D7C9B4);}
+.real-hand{left:calc(50% - 162px);top:calc(var(--rest-y) - 99px);}
+
+/* One native coin design: real portrait art, deterministic ring and lettering. */
+.coin-face{background:transparent;font-size:9.5px;}
+.coin-design{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#FFFCF2,#8D8C82 49%,#FFF9E8 52%,#8D8C82);font-size:inherit;box-shadow:inset 0 0 0 0.5px #fff9;}
+.coin-design,.coin-band,.coin-portrait{box-sizing:border-box;}
+.coin-band{position:absolute;inset:2.5%;border-radius:50%;border:0.5px solid var(--coin-ink);background:var(--coin-paper);background:conic-gradient(from 22.5deg,var(--coin-tone) 0deg 45deg,var(--coin-paper) 45deg 90deg,var(--coin-tone) 90deg 135deg,var(--coin-paper) 135deg 180deg,var(--coin-tone) 180deg 225deg,var(--coin-paper) 225deg 270deg,var(--coin-tone) 270deg 315deg,var(--coin-paper) 315deg 360deg);}
+.coin-portrait{position:absolute;inset:16%;overflow:hidden;border-radius:50%;background:var(--coin-center);border:0.5px solid var(--coin-ink);z-index:2;}
+.ring-word{position:absolute;display:flex;align-items:center;justify-content:center;width:32%;height:14%;font-family:Arial,Helvetica,sans-serif;font-size:inherit;line-height:1;font-weight:900;letter-spacing:0;color:var(--coin-ink);background:var(--coin-paper);z-index:3;}
+.word-top{left:34%;top:2.5%;}.word-bottom{left:34%;bottom:2.5%;}.word-left{left:-8.5%;top:43%;transform:rotate(-90deg);}.word-right{right:-8.5%;top:43%;transform:rotate(90deg);}
+.skin-icon{font-size:4px;background:transparent;}.skin-preview{background:transparent;font-size:13px;}
+.skin-pair{display:flex;justify-content:center;gap:3px;margin:0 auto 7px;}.skin-card .skin-preview{width:61px;height:61px;font-size:7px;flex-shrink:0;margin:0;}
+.skin-card{padding:10px 6px 7px;}.skin-options{gap:8px 8px;}.skin-state{margin-top:4px;}
+.info-face .skin-preview{width:114px;height:114px;max-width:100%;margin:0 auto 7px;}
+@media(max-width:350px){.skin-card .skin-preview{width:53px;height:53px;font-size:6px;}.skin-card{padding-left:3px;padding-right:3px;}}
+
+/* R16: one uniform scale, anchored at the same pinch point; wrist exits the viewport. */
+.real-hand{width:calc(50vh + 80px);height:calc(50vh + 80px);left:calc(50% - 30vh - 48px);top:calc(var(--rest-y) - 15vh - 57px);-webkit-mask-image:none;mask-image:none;transform-origin:calc(60% - 27px) calc(30% + 150px);}
+
+/* R21: explicit navigation; the existing coin gesture remains independent. */
+.coin-shell-nav{position:fixed;left:0;right:0;bottom:0;z-index:35;max-width:480px;margin:auto;display:flex;height:calc(67px + env(safe-area-inset-bottom));padding:7px 12px calc(7px + env(safe-area-inset-bottom));box-sizing:border-box;background:#f1eadf;border-top:0.5px solid #dfd5c6;color:#807568}
+.coin-shell-nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5px;color:#807568;font-size:11px;background:none;padding:0;border:0;border-radius:0;line-height:1.4}.coin-shell-nav button::after{border:0}.coin-shell-nav .nav-symbol{display:block;width:24px;height:24px;flex:none;object-fit:contain;}.coin-shell-nav .current{color:#9e5750}.skin-entry{bottom:calc(83px + env(safe-area-inset-bottom))}.coin-shell-timer{position:fixed;z-index:34;bottom:calc(123px + env(safe-area-inset-bottom));left:11px;right:11px;max-width:450px;margin:auto;background:#e6dccf;color:#483a32;padding:11px 13px;border-radius:9px;font-size:12px}.coin-shell-timer>view:first-child{display:flex;justify-content:space-between;gap:10px}.coin-shell-timer text:first-child{max-width:72%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.shell-progress{height:2.5px;background:#514d46;margin-top:8px}.shell-progress view{height:100%;background:#beb59e}.coin-shell-error{position:fixed;bottom:120px;left:11px;right:11px;background:#57383f;color:#f3ced5;z-index:40;padding:10px;font-size:12px}.face-note{position:absolute!important;left:-4999.5px!important;width:0.5px!important;height:0.5px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important}
+
+/* R17/R23: original pixels, rear index -> independent coin -> foreground thumb. */
+.real-hand{top:calc(var(--rest-y) - 17.361894vh - 45.7790305px);transform-origin:60% 34.723788%;}
+.real-hand.hand-behind{z-index:3;}.real-hand.hand-front{z-index:5;filter:none;}
+.hand-thumb-clip{position:absolute;left:59.188275%;top:37.204059%;width:20.293123%;height:33.821872%;overflow:hidden;}
+.hand-thumb-atlas{position:absolute;width:985.555556%;height:295.666667%;left:-291.666667%;top:-110%;max-width:none;}
+
+.skin-overlay{z-index:60;}
+/* R27 small top-left tools. */
+.coin-tools{position:absolute;top:calc(14px + env(safe-area-inset-top));left:10px;z-index:20;display:flex;gap:6px}.coin-tools .skin-entry,.coin-tools .background-entry{position:relative;inset:auto;transform:none;display:flex;flex-direction:column;align-items:center;gap:2.5px;margin:0;width:37px;min-height:42px;padding:4px 2px;background:#fbf5e9d9;border:0.5px solid #e1d6c2;border-radius:8px;font-size:10.5px;line-height:1.2;color:#665745;box-shadow:none}.coin-tools .skin-icon{width:19px;height:19px;margin:0}.background-symbol{font-size:18.5px;line-height:19px}.settings{gap:4px}.settings .quiet{font-size:10.5px;padding:5px 6px}.unlock-summary{display:flex;flex-direction:column;gap:4px;padding:0 2px 10px;color:#776751;font-size:11.5px;line-height:1.5}.unlock-summary text:first-child{font-size:13.5px;color:#483a32}.skin-card[disabled]{opacity:.58}.skin-card[disabled] .skin-state{color:#786a5d}
+.background-overlay{position:absolute;inset:0;z-index:65}.background-panel{position:absolute;bottom:0;left:0;right:0;max-height:94%;overflow-y:auto;background:#f7f1e8;padding:13px 14px calc(16px + env(safe-area-inset-bottom));border-radius:15px 15px 0 0;color:#483a32}.background-note{display:block;font-size:12.5px;line-height:1.6;margin:9px 0}.background-presets{display:flex;gap:10px;margin:15px 0}.background-presets button{flex:1;padding:15px 3px;border:0.5px solid #d5c7b3;background:#fffcf4;border-radius:7px;font-size:13.5px;color:#665745}.background-upload,.background-restore{width:100%;padding:11px;font-size:13.5px;border-radius:8px;margin-top:7px}.background-upload{background:#9e5750;color:white}.background-restore{background:transparent;color:#776751;border:0.5px solid #d5c7b3}.crop-frame{position:relative;overflow:hidden;background:#d6cabc;margin:0 auto;touch-action:none;border-radius:3px}.crop-image{position:absolute;max-width:none;pointer-events:none}.crop-cross{position:absolute;inset:0;border:1px solid #fff8;pointer-events:none;background:linear-gradient(90deg,transparent 33%,#fff5 33.2%,transparent 33.5%,transparent 66%,#fff5 66.2%,transparent 66.5%)}.crop-pan{display:flex;justify-content:center;gap:6px;margin-top:6px}.crop-pan button{padding:3px 12px;background:#eee3d3;color:#665745;border-radius:5px;font-size:15px}.crop-scale{font-size:12px;margin-top:8px}.crop-scale input{width:100%;accent-color:#9e5750}.crop-actions{display:flex;gap:10px;margin-top:10px}.crop-actions button{flex:1;padding:10px 2px;border:0.5px solid #cbbba5;border-radius:8px;background:transparent;font-size:14px;color:#665745}.crop-actions button:last-child{background:#9e5750;color:white;border-color:#9e5750}.background-export{position:absolute;left:-10000px;top:0;width:1px;height:1px;pointer-events:none}.coin-shell-error{z-index:100;max-width:calc(100% - 32px);background:#f7f1e8eb;padding:8px 12px;border-radius:8px}.page{background:#f7f1e8}
+
+.page.custom-background .atmosphere{opacity:0}
+.settings .quiet{background:#fbf5e9;color:#514637;border:0.5px solid #ded3bf}
+
+/* R35: landed is interactive immediately; small same-pose catch cushion is nonblocking. */
+.result .coin-lift,.result .real-hand{animation:catch-settle 160ms ease-out both}@keyframes catch-settle{0%,100%{transform:translateY(0)}45%{transform:translateY(2.5px)}}.gentle.result .coin-lift,.gentle.result .real-hand{animation:none}@media(prefers-reduced-motion:reduce){.result .coin-lift,.result .real-hand{animation:none!important}}
+
+/* R40: gentle still visibly leaves the fingers; controls remain independent. */
+.gentle.flying .coin-lift{animation:gentle-toss var(--duration) ease-in-out both;opacity:1}
+.gentle.flying .coin{animation:gentle-turn var(--duration) ease-in-out both}
+@keyframes gentle-toss{0%,100%{transform:translateY(0)}45%{transform:translateY(var(--gentle-lift))}}
+@keyframes gentle-turn{0%{transform:rotateX(var(--start-angle))}100%{transform:rotateX(var(--end-angle))}}
+.brand-stamp{box-sizing:border-box;width:36px;min-height:42px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:0.5px solid #8d735a;border-radius:1.5px;color:#68513f;background:#fbf5e9d9;font:12px/1.25 'Songti SC','STSong','SimSun',serif;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.gentle.flying .coin-lift{animation:gentle-toss var(--duration) ease-in-out both!important}.gentle.flying .coin{animation:gentle-turn var(--duration) ease-in-out both!important}}
+
+.brand-stamp{width:43px;font-size:11px}
+.coin-portrait{inset:var(--portrait-inset,16%)}.ring-word{height:var(--label-height,14%)}.word-top{top:var(--label-position,2.5%)}.word-bottom{bottom:var(--label-position,2.5%)}.word-left,.word-right{top:var(--label-y,43%)}
+
+.workshop-entry{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:10px;margin:6px 0 10px;background:#f4e6cc;border:0.5px solid #d9bd87;border-radius:8px;color:#705534}.workshop-entry .workshop-entry-copy{display:flex;flex-direction:column;gap:4px}.workshop-entry text{font-size:11px}.workshop-entry .workshop-entry-title{font-size:14.5px;font-weight:600}.workshop-entry button{flex:none;padding:7px;background:#9c624a;color:#fff9ed;border-radius:6px;font-size:12px}.custom-coin-library{margin:8px 0 12px}.custom-coin-library .hand-title{display:block;margin-bottom:7px}
+.workshop-overlay{position:absolute;inset:0;z-index:75;background:#3e2b2066;display:flex;align-items:flex-end}.workshop-panel{box-sizing:border-box;width:100%;max-height:92%;overflow-y:auto;padding:14px 15px 20px;background:#fcf8ef;color:#66513d;border-radius:14px 14px 0 0;overscroll-behavior:contain}.workshop-note{display:block;font-size:12px;line-height:1.55;color:#8a755e;margin:6px 0 10px}.workshop-preview{display:flex;justify-content:space-around;gap:9px}.workshop-preview .workshop-face{display:flex;flex-direction:column;align-items:center;gap:6px}.workshop-preview .skin-preview{width:116px;height:116px;font-size:12px}.workshop-preview button,.reuse-front{padding:7px 9px;border:0.5px solid #d6bea0;background:#f5ecdd;border-radius:6px;color:#6c5038;font-size:12.5px}.reuse-front{display:block;margin:9px auto 12px}.workshop-colors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.workshop-color{display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 2px;background:transparent;color:#6d543d;border:0.5px solid transparent;border-radius:6px;font-size:11px}.workshop-color .ring-swatch{width:17px;height:17px;border-radius:50%;border:0.5px solid #fff}.workshop-color.selected{border-color:#9e634b;background:#f0e1cb}.workshop-save{width:100%;background:#965f4b;color:#fff9ef;border-radius:8px;padding:11px;font-size:14px}.workshop-crop{position:relative;overflow:hidden;border-radius:50%;margin:10px auto;touch-action:none;border:1px solid #aa734f;background:#eee5d5}.workshop-crop-image{position:absolute;max-width:none;pointer-events:none}.workshop-error{display:block;margin-top:8px;color:#9b3d32;font-size:12.5px;line-height:1.5}.workshop-panel .crop-pan{justify-content:center}.workshop-panel .crop-actions button{font-size:13px}
+
+/* Unified warm xuan-paper system: system serif for display, system sans for UI. */
+page,.page{font-family:-apple-system,BlinkMacSystemFont,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;background:#f2eadb;color:#2f4642}.atmosphere{background:linear-gradient(180deg,#f8f2e5a8 0%,#e9eee0a0 44%,#c3d4c6a8 100%)}.sheet-title,.hand-title,.brand-stamp,.workshop-entry-title{font-family:"Songti SC","STSong","SimSun",serif;font-synthesis:none}.quiet,.skin-sheet,.background-panel,.workshop-panel,.coin-shell-nav{font-family:-apple-system,BlinkMacSystemFont,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}.skin-sheet,.background-panel,.workshop-panel{background:#f7f0e2;color:#324943}.coin-shell-nav{left:10px;right:10px;bottom:calc(9px + env(safe-area-inset-bottom));height:54px;padding:4px;border:0.5px solid #d1c4aa;border-radius:16px;background:#f5efe1e8;box-shadow:0 7px 19px #3d514833;backdrop-filter:blur(7px)}.coin-shell-nav button{border-radius:12px}.coin-shell-nav .current{background:#315f5a;color:#fffaf0}.coin-shell-nav .nav-symbol{width:21px;height:21px}.settings .quiet,.coin-tools .skin-entry,.coin-tools .background-entry,.brand-stamp{background:#f7f0dfde;border-color:#cfc0a5;color:#3c514b}.unlock-summary text:first-child{color:#2f4642}
+.gesture-zone{top:calc(var(--rest-y) - 80px);left:calc(50% - 130px);width:260px;height:calc(46vh + 60px);border-radius:24px;}
+
+/* Larger hit areas around the original coin stage. */
+.coin-tools .skin-entry, .coin-tools .background-entry { min-width: 44px; min-height: 44px; }
+.settings .quiet { min-height: 44px; padding: 0 7px; white-space: nowrap; }
+.coin-shell-nav { height: auto; min-height: 56px; padding: 5px; }
+.coin-shell-nav button { min-height: 44px; font-size: 11px; }
+
+page { overflow: hidden; overscroll-behavior: none; }
+.page { min-height: 0; overscroll-behavior: none; }
+.coin-tools {
+  --tile: clamp(44px, 13vw, 56px);
+  right: 10px;
+  display: grid;
+  grid-template-columns: var(--tile) var(--tile) minmax(0, 1fr) var(--tile) var(--tile);
+  gap: 5px;
+  align-items: stretch;
+}
+.coin-tools .skin-entry, .coin-tools .background-entry, .coin-tools .quiet, .coin-tools .brand-stamp {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  height: var(--tile);
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid #bcae92;
+  color: #344b42;
+  background: #fcf5e8e8;
+  line-height: 1.1;
+  font-size: 11px;
+}
+.coin-tools .quiet { flex-direction: column; }
+.coin-tools .quiet text:last-child, .coin-tools .quiet span:last-child { font-size: 10px; }
+.coin-tools .skin-icon { width: 18px; height: 18px; }
+.coin-tools .background-symbol { font-size: 17px; line-height: 18px; }
+.coin-tools .brand-stamp { border-radius: 7px; background: #fcf3dfed; font-size: clamp(12px, 4vw, 17px); font-weight: 600; white-space: nowrap; }
+
+.background-heading { margin-bottom:12px; }
+.background-random { width:100%; min-height:46px; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 12px; border-radius:12px; border:1px solid #cfc8b7; background:#fff9ef; color:#304b41; font-weight:600; }
+.background-random.active { background:#e5edda; border-color:#81986f; }
+.background-random-state { font-size:12px; font-weight:400; }
+.background-workshop { margin:10px 0; }
+.background-gallery { height: min(49vh, 580px); overscroll-behavior: contain; overflow-y:auto; touch-action:pan-y; }
+.background-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding:2px; }
+.background-tile { position:relative; width:100%; min-height:100px; aspect-ratio:9 / 16; border:2px solid transparent; overflow:hidden; border-radius:10px; background:#e4ded1; }
+.background-tile image, .background-tile img { display:block; width:100%; height:100%; object-fit:cover; }
+.background-tile.selected { border-color:#3f705b; }
+.background-tile.selected::after { content:'✓'; position:absolute; right:5px; bottom:5px; width:23px; height:23px; border-radius:100%; background:#f4fff3; color:#224d39; line-height:23px; font-size:14px; }
+
+/* Keep the wallpaper above the page surface on both WebKit and native views. */
+.landscape { z-index:0; pointer-events:none; }
+.atmosphere { z-index:1; }
+.scene { z-index:2; }
+
+.background-panel button, .skin-sheet button { min-width: 0 !important; }
+.background-tile { height: 195px; min-height: 0; padding: 0; margin: 0; }
+@media (max-width: 600px) {
+  .background-tile { height: 190px; }
+}
+.background-panel .sheet-close, .skin-sheet .sheet-close { width: 44px !important; height: 44px; margin: 0; flex: none; }
+.background-panel .background-random, .background-panel .background-tile { width: 100% !important; max-width: 100% !important; }
+.background-workshop button { width: auto !important; flex: none; }
+
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#E5E3DC}button{cursor:pointer}button:focus-visible{outline:3px solid #A68D4E;outline-offset:4px}.page{max-width:480px;overflow:clip}button:active:not([disabled]){filter:brightness(.94)}@media(min-width:700px){body{padding:20px 0}.page{border-radius:28px;height:calc(100svh - 40px);box-shadow:0 20px 80px #403A2418}}
+
+html.capture-review #monica-content-root{display:none!important}

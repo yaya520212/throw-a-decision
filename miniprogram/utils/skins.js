@@ -1,0 +1,63 @@
+(function(root,factory){if(typeof module!=='undefined'&&module.exports)module.exports=factory();else root.CoinSkins=factory();})(typeof globalThis!=='undefined'?globalThis:this,function(){
+  const portrait = 'width:100%;height:100%;left:0;top:0;';
+  const theme = (tone, paper, ink, center) =>
+    '--coin-tone:'+tone+';--coin-paper:'+paper+';--coin-ink:'+ink+';--coin-center:'+center+';';
+  return {
+    royal:{
+      name:'小王子与小公主',front:'YES',back:'NO',
+      asset:'/assets/time-stickers/celebrate.png',backAsset:'/assets/time-stickers/reassure.png',
+      frontStyle:portrait,backStyle:portrait,
+      frontTheme:theme('#A97E46','#FFF1D3','#4D3C27','#F9E6B8'),
+      backTheme:theme('#567885','#E9F3F2','#28434D','#DBE9EB'),
+      description:'正面是开心的小王子，背面是小公主。',status:'original-base'
+    },
+    kite:{
+      name:'纸鸢少女',front:'YES',back:'NO',
+      asset:'/assets/coin-kite-yes.webp',backAsset:'/assets/coin-kite-no.webp',
+      frontStyle:portrait,backStyle:portrait,
+      frontTheme:theme('#66868B','#F0F4EB','#29464B','#E4EFEC'),
+      backTheme:theme('#A76D58','#FAEBD9','#5A392F','#FAE9D9'),
+      description:'正面是飞在蓝天里的燕子纸鸢，背面是正在收线的少女。',status:'original-base'
+    },
+    misty:{
+      name:'窗台雾城',front:'YES',back:'NO',
+      asset:'/assets/coin-misty-yes.webp',backAsset:'/assets/coin-misty-no.webp',
+      frontStyle:portrait,backStyle:portrait,
+      frontTheme:theme('#A38B75','#F4E8DB','#48392F','#DCE3EB'),
+      backTheme:theme('#61748F','#E3EAF4','#2B3C56','#D9E2EE'),
+      description:'正面低头和暹罗猫相视一笑，背面转向雾里的红瓦城。',status:'original-base'
+    },
+    frost:{
+      name:'冷蓝幻蝶',front:'YES',back:'NO',
+      asset:'/assets/coin-frost-yes.webp',backAsset:'/assets/coin-frost-no.webp',
+      frontStyle:portrait,backStyle:portrait,
+      frontTheme:theme('#526C9C','#EEF3FF','#263A61','#101E40'),
+      backTheme:theme('#514A78','#E9E6F3','#32294F','#15172D'),
+      description:'正面抬眼轻笑，幻蝶展翅。背面垂眼，幻蝶收翅。',status:'original-base'
+    },
+    orangeCat:{
+      name:'橘猫的决定',front:'YES',back:'NO',
+      asset:'/assets/coin-cat-yes.webp',backAsset:'/assets/coin-cat-no.webp',
+      frontStyle:portrait,backStyle:portrait,
+      frontTheme:theme('#D4894A','#FFF4DF','#5A391E','#FAF0D8'),
+      backTheme:theme('#5A748A','#E8EFF5','#26384A','#D9E3EC'),
+      description:'正面是胖橘猫高举双爪欢呼，背面一头扎进纸箱拒绝营业。',status:'original-base'
+    },
+    shiba:{
+      name:'柴犬修勾',front:'YES',back:'NO',
+      asset:'/assets/coin-shiba-yes.webp',backAsset:'/assets/coin-shiba-no.webp',
+      frontStyle:portrait,backStyle:portrait,
+      frontTheme:theme('#C98A54','#FCECD9','#5A3A22','#F7E0C4'),
+      backTheme:theme('#7B758A','#ECEAF2','#373245','#DFDCE8'),
+      description:'正面是戴红领结的柴犬比赞，背面叼着小手帕委屈拒绝。',status:'original-base'
+    },
+    weather:{
+      name:'天气小精灵',front:'YES',back:'NO',
+      asset:'/assets/coin-weather-yes.webp',backAsset:'/assets/coin-weather-no.webp',
+      frontStyle:portrait,backStyle:portrait,
+      frontTheme:theme('#D49B38','#FFF3C9','#593E14','#FBE9AD'),
+      backTheme:theme('#5D798A','#E6EFF4','#283E4C','#D4E2EA'),
+      description:'正面是墨镜小太阳双赞出击，背面是小乌云裹紧被子躲雨。',status:'original-base'
+    }
+  };
+});

@@ -1,0 +1,88 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../miniprogram/assets/nav-icons/coin.svg"><title>关注 · 抛个决定</title><link rel="stylesheet" href="./focus.css"></head><body><main id="focus-root"></main><template id="focus-template"><div class="focus-page">
+  <div class="focus-head" style="{{headerStyle}}">
+    <div class="focus-heading">
+      <span class="focus-title">关注</span>
+      <button class="help-button" data-bind-tap="openHelp" aria-label="关注玩法">？</button>
+    </div>
+    <div class="focus-summary">
+      <span>可用硬币 <span class="balance">{{balance === null ? '—' : balance}}</span></span>
+      <span>今日点赞 {{likesToday}} / {{likeLimit}}</span>
+    </div>
+    <button class="add-focus" data-bind-tap="openAdd">＋ 新增关注项</button>
+  </div>
+
+  <div class="focus-list">
+    <div data-for="{{items}}" class="focus-card" data-focus-id="{{item.id}}">
+      <div class="focus-profile">
+        <button class="avatar" data-id="{{item.id}}" data-bind-tap="changeAvatar" data-disabled="{{avatarBusy}}" aria-label="更换{{item.name}}的头像">
+          <span>{{item.initial}}</span>
+          <img  data-if="{{item.avatar}}" src="{{item.avatar}}" mode="aspectFill" data-id="{{item.id}}" data-src="{{item.avatar}}" data-bind-error="avatarError">
+        </button>
+        <div class="focus-identity">
+          <span class="focus-name">{{item.name}}</span>
+          <span class="focus-kind {{item.kind}}">{{item.kind === 'investment' ? '存进小金库（可取回）' : '花掉消耗（不退回）'}}</span>
+        </div>
+        <button class="follow-toggle {{item.followed ? 'followed' : ''}}" data-id="{{item.id}}" data-bind-tap="toggleFollow">{{item.followed ? '取消关注' : '关注'}}</button>
+      </div>
+      <div class="focus-bio">
+        <span>{{item.bio || '还没有简介'}}</span>
+        <button data-id="{{item.id}}" data-bind-tap="openBio">编辑简介</button>
+      </div>
+      <div class="focus-stats">
+        <span>点赞 {{item.likes}}</span>
+        <span>已投 {{item.invested}} 币</span>
+        <span data-if="{{item.kind === 'investment'}}">小金库 {{item.vault}} 币 · 今日投币 {{item.depositsToday}} / {{depositLimit}}</span>
+      </div>
+      <div class="focus-actions">
+        <button data-id="{{item.id}}" data-bind-tap="like">点赞</button>
+        <button data-id="{{item.id}}" data-amount="1" data-bind-tap="fund" data-disabled="{{balance < 1}}">投 1 币</button>
+        <button data-id="{{item.id}}" data-amount="2" data-bind-tap="fund" data-disabled="{{balance < 2}}">投 2 币</button>
+        <button data-if="{{item.kind === 'investment'}}" data-id="{{item.id}}" data-bind-tap="withdraw" data-disabled="{{!item.vault}}">取出</button>
+      </div>
+      <div class="focus-sort">
+        <button data-id="{{item.id}}" data-direction="top" data-bind-tap="move" data-disabled="{{index === 0}}">置顶</button>
+        <button data-id="{{item.id}}" data-direction="up" data-bind-tap="move" data-disabled="{{index === 0}}">上移</button>
+        <button data-id="{{item.id}}" data-direction="down" data-bind-tap="move" data-disabled="{{index === items.length - 1}}">下移</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="focus-error" data-hidden="{{!error}}" role="status">{{error}}</div>
+  <div class="bottom-nav focus-nav primary-nav">
+    <button data-tab="coin" data-bind-tap="nav"><img  class="nav-symbol" src="../miniprogram/assets/nav-icons/coin.svg" mode="aspectFit" aria-data-hidden="true"><span>抛币</span></button>
+    <button data-tab="turn" data-bind-tap="nav"><img  class="nav-symbol" src="../miniprogram/assets/nav-icons/turn.svg" mode="aspectFit" aria-data-hidden="true"><span>翻篇水面</span></button>
+    <button data-tab="habits" data-bind-tap="nav"><img  class="nav-symbol" src="../miniprogram/assets/nav-icons/heart.svg" mode="aspectFit" aria-data-hidden="true"><span>时间歌单</span></button>
+    <button class="current" aria-current="page"><img  class="nav-symbol" src="../miniprogram/assets/nav-icons/focus-active.svg" mode="aspectFit" aria-data-hidden="true"><span>关注</span></button>
+  </div>
+
+  <div class="focus-shade" data-hidden="{{!dialog}}" data-bind-tap="closeDialog">
+    <div class="focus-dialog" data-catch-tap="stop" role="dialog" aria-modal="true" aria-label="{{dialog === 'help' ? '关注玩法' : dialog === 'add' ? '新增关注项' : '编辑简介'}}">
+      <button class="dialog-close" data-bind-tap="closeDialog" aria-label="关闭">×</button>
+      <div data-if="{{dialog === 'help'}}">
+        <span class="quote">你的注意力是最宝贵的资源</span>
+        <span class="quote">爱自己是一切浪漫的开始</span>
+        <span class="help-copy">把想关注的人或事排到前面。每天最多点赞 50 次，每次投 1 或 2 币。</span>
+        <span class="help-copy">每个投资型小金库每天最多投币 2 次，只保留本金。点「取出」可随时转回全部本金。投给消费型的硬币会直接花掉。</span>
+      </div>
+      <div data-if="{{dialog === 'add' || dialog === 'bio'}}">
+        <span class="dialog-title">{{dialog === 'add' ? '新增关注项' : '编辑简介'}}</span>
+        <div data-if="{{dialog === 'add'}}">
+          <span class="focus-label">名称</span>
+          <input  class="focus-input" data-field="name" data-bind-input="editField" value="{{form.name}}" maxlength="24" aria-label="名称" placeholder="想关注谁或什么？">
+        </div>
+        <span class="focus-label">个人简介</span>
+        <textarea class="focus-input focus-textarea" data-field="bio" data-bind-input="editField" value="{{form.bio}}" maxlength="160" aria-label="个人简介" placeholder="写一句简介"></textarea>
+        <div data-if="{{dialog === 'add'}}">
+          <span class="focus-label">选择属性</span>
+          <div class="kind-options">
+            <button class="{{form.kind === 'investment' ? 'chosen' : ''}}" aria-pressed="{{form.kind === 'investment'}}" data-kind="investment" data-bind-tap="chooseKind">投资型</button>
+            <button class="{{form.kind === 'consumption' ? 'chosen' : ''}}" aria-pressed="{{form.kind === 'consumption'}}" data-kind="consumption" data-bind-tap="chooseKind">消费型</button>
+          </div>
+        </div>
+        <span class="form-error" data-hidden="{{!formError}}" role="status">{{formError}}</span>
+        <button class="save-focus" data-bind-tap="saveForm">保存</button>
+      </div>
+    </div>
+  </div>
+</div>
+</template><script src="../miniprogram/utils/coin-unlocks.js"></script><script src="../miniprogram/utils/coin-workshop.js"></script><script src="../miniprogram/utils/focus-store.js"></script><script src="../miniprogram/utils/habit-store.js"></script><script src="../miniprogram/utils/focus-controller.js"></script><script src="./focus.js"></script></body></html>

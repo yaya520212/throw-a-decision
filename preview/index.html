@@ -1,0 +1,323 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="icon" href="../miniprogram/assets/nav-icons/coin.svg"><meta name="viewport" content="width=device-width,initial-scale=1"><title>抛个决定 · 本地体验</title><link rel="stylesheet" href="./style.css"></head><body><main id="app">
+<div class="page {{backgroundCustom ? 'custom-background' : ''}} {{phase}} {{gentle ? 'gentle' : ''}} {{chargeReady ? 'charged' : ''}}" style="{{flightStyle}}">
+ <img  webp="{{true}}" class="landscape" data-bound-src="{{backgroundSrc}}" data-bool-hidden="{{!backgroundSrc}}" data-event-error="backgroundError" mode="aspectFill" aria-data-bool-hidden="true" >
+ <div class="atmosphere" aria-data-bool-hidden="true"></div>
+ <div class="scene">
+
+  <div class="shadow"></div>
+  <div class="coin-position"><div class="coin-lift"><div class="coin face-{{face}}" aria-data-bool-hidden="true">
+   <div class="coin-face coin-front">
+<div class="coin-design" style="{{frontTheme}}">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" data-bound-src="{{asset}}" style="{{frontStyle}}" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{imageFailed}}" ><span class="fallback" data-bool-hidden="{{!imageFailed}}">YES</span></div>
+ <span class="ring-word word-top">YES</span><span class="ring-word word-right">YES</span><span class="ring-word word-bottom">YES</span><span class="ring-word word-left">YES</span>
+</div>
+</div>
+   <div class="edge edge-one"></div><div class="edge edge-two"></div><div class="edge edge-three"></div>
+   <div class="coin-face coin-back">
+<div class="coin-design" style="{{backTheme}}">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" data-bound-src="{{backAsset}}" style="{{backStyle}}" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{imageFailed}}" ><span class="fallback" data-bool-hidden="{{!imageFailed}}">NO</span></div>
+ <span class="ring-word word-top">NO</span><span class="ring-word word-right">NO</span><span class="ring-word word-bottom">NO</span><span class="ring-word word-left">NO</span>
+</div>
+</div>
+  </div></div></div>
+  <span class="face-note" aria-live="polite">{{phase === 'flying' ? '翻转中' : (face === 'front' ? 'YES' : 'NO')}}</span>
+  <div class="gesture-zone" role="button" tabindex="0" aria-label="按住硬币蓄力，松手抛出；键盘按住空格蓄力，松开抛出" data-event-touchstart="start" data-event-touchmove="move" data-event-touchend="end" data-event-touchcancel="cancelGesture"></div>
+  <div class="real-hand hand-behind pose-{{handPose}}" data-bool-hidden="{{handFailed}}" aria-data-bool-hidden="true"><div class="hand-frame hand-grip" style="{{handStyle}}"><img  webp="{{true}}" class="hand-atlas" data-bound-src="{{handAsset}}" data-event-error="handError" mode="scaleToFill" ></div><div class="hand-frame hand-release" style="{{handStyle}}"><img  webp="{{true}}" class="hand-atlas" data-bound-src="{{handAsset}}" mode="scaleToFill" ></div></div>
+  <div class="real-hand hand-front pose-{{handPose}}" data-bool-hidden="{{handFailed || handPose === 'release'}}" aria-data-bool-hidden="true"><div class="hand-thumb-clip"><img  webp="{{true}}" class="hand-thumb-atlas" data-bound-src="{{handAsset}}" mode="scaleToFill" ></div></div>
+  <div class="charge-ring" data-bool-hidden="{{phase !== 'charging'}}" style="--charge-angle:{{charge * 360}}deg;" aria-data-bool-hidden="true"></div>
+
+ </div>
+ <div class="coin-tools"><button class="skin-entry" data-event-tap="openSkins" data-bool-disabled="{{phase === 'flying' || phase === 'charging'}}" aria-label="换币"><div class="skin-icon">
+<div class="coin-design" style="{{frontTheme}}">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" data-bound-src="{{asset}}" style="{{frontStyle}}" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{imageFailed}}" ><span class="fallback" data-bool-hidden="{{!imageFailed}}">YES</span></div>
+ <span class="ring-word word-top">YES</span><span class="ring-word word-right">YES</span><span class="ring-word word-bottom">YES</span><span class="ring-word word-left">YES</span>
+</div>
+</div><span>换币</span></button><button class="background-entry" data-event-tap="openBackground" data-bool-disabled="{{phase === 'flying' || phase === 'charging'}}" aria-label="更换背景"><span class="background-symbol">▧</span><span>背景</span></button><div class="brand-stamp"><span>《抛个决定》</span></div><button class="quiet motion-tool" data-event-tap="toggleMotion" data-bool-disabled="{{phase === 'flying' || phase === 'charging'}}"><span>动效</span><span>{{gentle ? '轻柔' : '标准'}}</span></button><button class="quiet sound" data-event-tap="toggleSound" aria-label="{{soundOn ? '关闭音效' : '打开音效'}}"><span>音效</span><span>{{soundOn ? '开' : '关'}}</span></button></div>
+ <div class="skin-overlay" data-bool-hidden="{{!skinSheet}}"><div class="sheet-backdrop" data-event-tap="closeSkins"></div><div class="skin-sheet" role="dialog" aria-modal="true" aria-label="选择硬币皮肤"><div class="sheet-handle"></div><div class="sheet-heading"><div><span class="sheet-title">今天，想抛哪一枚？</span></div><button class="sheet-close" data-event-tap="closeSkins" aria-label="关闭皮肤选择">×</button></div><div class="unlock-summary" data-bool-hidden="{{!!infoSkin}}"><span>原创基础款 {{skinCount}} / {{skinTotal}} · 当前 {{skinBalance}} 币</span></div><div class="workshop-entry" data-bool-hidden="{{!!infoSkin}}"><div class="workshop-entry-copy"><span class="workshop-entry-title">硬币工坊</span><span>{{workshopUnlocked ? '已永久开放 · 自选图片做双面币' : '余额达' + workshopThreshold + '币，可上传图片制作自己的硬币'}}</span></div><button data-event-tap="openWorkshop" data-bool-disabled="{{!workshopUnlocked}}">{{workshopUnlocked ? '开始制作' : workshopThreshold + '币解锁'}}</button></div><div class="custom-coin-library" data-bool-hidden="{{!!infoSkin || customCount === 0}}"><span class="hand-title">我的自制币 · {{customCount}} / 8</span><div class="skin-options"><button class="skin-card custom-card {{skin === userCoins[0].id ? 'selected' : ''}}" data-bool-hidden="{{!userCoins[0].id}}" data-skin="{{userCoins[0].id}}" data-event-tap="chooseSkin" aria-label="选择{{userCoins[0].name}}"><div class="skin-pair"><div class="skin-preview">
+<div class="coin-design" style="{{userCoins[0].theme}}">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" data-bound-src="{{userCoins[0].front}}" style="width:100%;height:100%;left:0;top:0;" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{false}}" ><span class="fallback" data-bool-hidden="{{!false}}">YES</span></div>
+ <span class="ring-word word-top">YES</span><span class="ring-word word-right">YES</span><span class="ring-word word-bottom">YES</span><span class="ring-word word-left">YES</span>
+</div>
+</div><div class="skin-preview">
+<div class="coin-design" style="{{userCoins[0].theme}}">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" data-bound-src="{{userCoins[0].back}}" style="width:100%;height:100%;left:0;top:0;" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{false}}" ><span class="fallback" data-bool-hidden="{{!false}}">NO</span></div>
+ <span class="ring-word word-top">NO</span><span class="ring-word word-right">NO</span><span class="ring-word word-bottom">NO</span><span class="ring-word word-left">NO</span>
+</div>
+</div></div><span class="skin-name">{{userCoins[0].name}}</span><span class="skin-state">{{skin === userCoins[0].id ? '✓ 正在使用' : '选这一枚'}}</span></button><button class="skin-card custom-card {{skin === userCoins[1].id ? 'selected' : ''}}" data-bool-hidden="{{!userCoins[1].id}}" data-skin="{{userCoins[1].id}}" data-event-tap="chooseSkin" aria-label="选择{{userCoins[1].name}}"><div class="skin-pair"><div class="skin-preview">
+<div class="coin-design" style="{{userCoins[1].theme}}">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" data-bound-src="{{userCoins[1].front}}" style="width:100%;height:100%;left:0;top:0;" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{false}}" ><span class="fallback" data-bool-hidden="{{!false}}">YES</span></div>
+ <span class="ring-word word-top">YES</span><span class="ring-word word-right">YES</span><span class="ring-word word-bottom">YES</span><span class="ring-word word-left">YES</span>
+</div>
+</div><div class="skin-preview">
+<div class="coin-design" style="{{userCoins[1].theme}}">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" data-bound-src="{{userCoins[1].back}}" style="width:100%;height:100%;left:0;top:0;" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{false}}" ><span class="fallback" data-bool-hidden="{{!false}}">NO</span></div>
+ <span class="ring-word word-top">NO</span><span class="ring-word word-right">NO</span><span class="ring-word word-bottom">NO</span><span class="ring-word word-left">NO</span>
+</div>
+</div></div><span class="skin-name">{{userCoins[1].name}}</span><span class="skin-state">{{skin === userCoins[1].id ? '✓ 正在使用' : '选这一枚'}}</span></button><button class="skin-card custom-card {{skin === userCoins[2].id ? 'selected' : ''}}" data-bool-hidden="{{!userCoins[2].id}}" data-skin="{{userCoins[2].id}}" data-event-tap="chooseSkin" aria-label="选择{{userCoins[2].name}}"><div class="skin-pair"><div class="skin-preview">
+<div class="coin-design" style="{{userCoins[2].theme}}">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" data-bound-src="{{userCoins[2].front}}" style="width:100%;height:100%;left:0;top:0;" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{false}}" ><span class="fallback" data-bool-hidden="{{!false}}">YES</span></div>
+ <span class="ring-word word-top">YES</span><span class="ring-word word-right">YES</span><span class="ring-word word-bottom">YES</span><span class="ring-word word-left">YES</span>
+</div>
+</div><div class="skin-preview">
+<div class="coin-design" style="{{userCoins[2].theme}}">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" data-bound-src="{{userCoins[2].back}}" style="width:100%;height:100%;left:0;top:0;" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{false}}" ><span class="fallback" data-bool-hidden="{{!false}}">NO</span></div>
+ <span class="ring-word word-top">NO</span><span class="ring-word word-right">NO</span><span class="ring-word word-bottom">NO</span><span class="ring-word word-left">NO</span>
+</div>
+</div></div><span class="skin-name">{{userCoins[2].name}}</span><span class="skin-state">{{skin === userCoins[2].id ? '✓ 正在使用' : '选这一枚'}}</span></button><button class="skin-card custom-card {{skin === userCoins[3].id ? 'selected' : ''}}" data-bool-hidden="{{!userCoins[3].id}}" data-skin="{{userCoins[3].id}}" data-event-tap="chooseSkin" aria-label="选择{{userCoins[3].name}}"><div class="skin-pair"><div class="skin-preview">
+<div class="coin-design" style="{{userCoins[3].theme}}">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" data-bound-src="{{userCoins[3].front}}" style="width:100%;height:100%;left:0;top:0;" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{false}}" ><span class="fallback" data-bool-hidden="{{!false}}">YES</span></div>
+ <span class="ring-word word-top">YES</span><span class="ring-word word-right">YES</span><span class="ring-word word-bottom">YES</span><span class="ring-word word-left">YES</span>
+</div>
+</div><div class="skin-preview">
+<div class="coin-design" style="{{userCoins[3].theme}}">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" data-bound-src="{{userCoins[3].back}}" style="width:100%;height:100%;left:0;top:0;" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{false}}" ><span class="fallback" data-bool-hidden="{{!false}}">NO</span></div>
+ <span class="ring-word word-top">NO</span><span class="ring-word word-right">NO</span><span class="ring-word word-bottom">NO</span><span class="ring-word word-left">NO</span>
+</div>
+</div></div><span class="skin-name">{{userCoins[3].name}}</span><span class="skin-state">{{skin === userCoins[3].id ? '✓ 正在使用' : '选这一枚'}}</span></button><button class="skin-card custom-card {{skin === userCoins[4].id ? 'selected' : ''}}" data-bool-hidden="{{!userCoins[4].id}}" data-skin="{{userCoins[4].id}}" data-event-tap="chooseSkin" aria-label="选择{{userCoins[4].name}}"><div class="skin-pair"><div class="skin-preview">
+<div class="coin-design" style="{{userCoins[4].theme}}">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" data-bound-src="{{userCoins[4].front}}" style="width:100%;height:100%;left:0;top:0;" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{false}}" ><span class="fallback" data-bool-hidden="{{!false}}">YES</span></div>
+ <span class="ring-word word-top">YES</span><span class="ring-word word-right">YES</span><span class="ring-word word-bottom">YES</span><span class="ring-word word-left">YES</span>
+</div>
+</div><div class="skin-preview">
+<div class="coin-design" style="{{userCoins[4].theme}}">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" data-bound-src="{{userCoins[4].back}}" style="width:100%;height:100%;left:0;top:0;" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{false}}" ><span class="fallback" data-bool-hidden="{{!false}}">NO</span></div>
+ <span class="ring-word word-top">NO</span><span class="ring-word word-right">NO</span><span class="ring-word word-bottom">NO</span><span class="ring-word word-left">NO</span>
+</div>
+</div></div><span class="skin-name">{{userCoins[4].name}}</span><span class="skin-state">{{skin === userCoins[4].id ? '✓ 正在使用' : '选这一枚'}}</span></button><button class="skin-card custom-card {{skin === userCoins[5].id ? 'selected' : ''}}" data-bool-hidden="{{!userCoins[5].id}}" data-skin="{{userCoins[5].id}}" data-event-tap="chooseSkin" aria-label="选择{{userCoins[5].name}}"><div class="skin-pair"><div class="skin-preview">
+<div class="coin-design" style="{{userCoins[5].theme}}">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" data-bound-src="{{userCoins[5].front}}" style="width:100%;height:100%;left:0;top:0;" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{false}}" ><span class="fallback" data-bool-hidden="{{!false}}">YES</span></div>
+ <span class="ring-word word-top">YES</span><span class="ring-word word-right">YES</span><span class="ring-word word-bottom">YES</span><span class="ring-word word-left">YES</span>
+</div>
+</div><div class="skin-preview">
+<div class="coin-design" style="{{userCoins[5].theme}}">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" data-bound-src="{{userCoins[5].back}}" style="width:100%;height:100%;left:0;top:0;" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{false}}" ><span class="fallback" data-bool-hidden="{{!false}}">NO</span></div>
+ <span class="ring-word word-top">NO</span><span class="ring-word word-right">NO</span><span class="ring-word word-bottom">NO</span><span class="ring-word word-left">NO</span>
+</div>
+</div></div><span class="skin-name">{{userCoins[5].name}}</span><span class="skin-state">{{skin === userCoins[5].id ? '✓ 正在使用' : '选这一枚'}}</span></button><button class="skin-card custom-card {{skin === userCoins[6].id ? 'selected' : ''}}" data-bool-hidden="{{!userCoins[6].id}}" data-skin="{{userCoins[6].id}}" data-event-tap="chooseSkin" aria-label="选择{{userCoins[6].name}}"><div class="skin-pair"><div class="skin-preview">
+<div class="coin-design" style="{{userCoins[6].theme}}">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" data-bound-src="{{userCoins[6].front}}" style="width:100%;height:100%;left:0;top:0;" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{false}}" ><span class="fallback" data-bool-hidden="{{!false}}">YES</span></div>
+ <span class="ring-word word-top">YES</span><span class="ring-word word-right">YES</span><span class="ring-word word-bottom">YES</span><span class="ring-word word-left">YES</span>
+</div>
+</div><div class="skin-preview">
+<div class="coin-design" style="{{userCoins[6].theme}}">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" data-bound-src="{{userCoins[6].back}}" style="width:100%;height:100%;left:0;top:0;" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{false}}" ><span class="fallback" data-bool-hidden="{{!false}}">NO</span></div>
+ <span class="ring-word word-top">NO</span><span class="ring-word word-right">NO</span><span class="ring-word word-bottom">NO</span><span class="ring-word word-left">NO</span>
+</div>
+</div></div><span class="skin-name">{{userCoins[6].name}}</span><span class="skin-state">{{skin === userCoins[6].id ? '✓ 正在使用' : '选这一枚'}}</span></button><button class="skin-card custom-card {{skin === userCoins[7].id ? 'selected' : ''}}" data-bool-hidden="{{!userCoins[7].id}}" data-skin="{{userCoins[7].id}}" data-event-tap="chooseSkin" aria-label="选择{{userCoins[7].name}}"><div class="skin-pair"><div class="skin-preview">
+<div class="coin-design" style="{{userCoins[7].theme}}">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" data-bound-src="{{userCoins[7].front}}" style="width:100%;height:100%;left:0;top:0;" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{false}}" ><span class="fallback" data-bool-hidden="{{!false}}">YES</span></div>
+ <span class="ring-word word-top">YES</span><span class="ring-word word-right">YES</span><span class="ring-word word-bottom">YES</span><span class="ring-word word-left">YES</span>
+</div>
+</div><div class="skin-preview">
+<div class="coin-design" style="{{userCoins[7].theme}}">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" data-bound-src="{{userCoins[7].back}}" style="width:100%;height:100%;left:0;top:0;" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{false}}" ><span class="fallback" data-bool-hidden="{{!false}}">NO</span></div>
+ <span class="ring-word word-top">NO</span><span class="ring-word word-right">NO</span><span class="ring-word word-bottom">NO</span><span class="ring-word word-left">NO</span>
+</div>
+</div></div><span class="skin-name">{{userCoins[7].name}}</span><span class="skin-state">{{skin === userCoins[7].id ? '✓ 正在使用' : '选这一枚'}}</span></button></div></div><!-- SKIN_CARDS_START -->
+<div class="skin-options" data-bool-hidden="{{!!infoSkin}}"><div class="skin-item"><button class="skin-card {{skin === 'royal' ? 'selected' : ''}}" data-bool-disabled="{{!skinAccess['royal']}}" data-skin="royal" data-event-tap="chooseSkin" aria-label="选择小王子与小公主"><div class="skin-pair"><div class="skin-preview">
+<div class="coin-design" style="--coin-tone:#A97E46;--coin-paper:#FFF1D3;--coin-ink:#4D3C27;--coin-center:#F9E6B8;">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" src="../miniprogram/assets/time-stickers/celebrate.png" style="width:100%;height:100%;left:0;top:0;" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{imageFailed}}" ><span class="fallback" data-bool-hidden="{{!imageFailed}}">YES</span></div>
+ <span class="ring-word word-top">YES</span><span class="ring-word word-right">YES</span><span class="ring-word word-bottom">YES</span><span class="ring-word word-left">YES</span>
+</div>
+</div><div class="skin-preview">
+<div class="coin-design" style="--coin-tone:#567885;--coin-paper:#E9F3F2;--coin-ink:#28434D;--coin-center:#DBE9EB;">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" src="../miniprogram/assets/time-stickers/reassure.png" style="width:100%;height:100%;left:0;top:0;" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{imageFailed}}" ><span class="fallback" data-bool-hidden="{{!imageFailed}}">NO</span></div>
+ <span class="ring-word word-top">NO</span><span class="ring-word word-right">NO</span><span class="ring-word word-bottom">NO</span><span class="ring-word word-left">NO</span>
+</div>
+</div></div><span class="skin-name">小王子与小公主</span><span class="skin-state">{{skin === 'royal' ? '✓ 正在使用' : skinAccess['royal'] ? '选这一枚' : '余额达0币解锁'}}</span></button><button class="skin-about" data-skin="royal" data-event-tap="showSkinInfo" aria-label="小王子与小公主双面">查看双面</button></div>
+<div class="skin-item"><button class="skin-card {{skin === 'kite' ? 'selected' : ''}}" data-bool-disabled="{{!skinAccess['kite']}}" data-skin="kite" data-event-tap="chooseSkin" aria-label="选择纸鸢少女"><div class="skin-pair"><div class="skin-preview">
+<div class="coin-design" style="--coin-tone:#66868B;--coin-paper:#F0F4EB;--coin-ink:#29464B;--coin-center:#E4EFEC;">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" src="../miniprogram/assets/coin-kite-yes.webp" style="width:100%;height:100%;left:0;top:0;" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{imageFailed}}" ><span class="fallback" data-bool-hidden="{{!imageFailed}}">YES</span></div>
+ <span class="ring-word word-top">YES</span><span class="ring-word word-right">YES</span><span class="ring-word word-bottom">YES</span><span class="ring-word word-left">YES</span>
+</div>
+</div><div class="skin-preview">
+<div class="coin-design" style="--coin-tone:#A76D58;--coin-paper:#FAEBD9;--coin-ink:#5A392F;--coin-center:#FAE9D9;">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" src="../miniprogram/assets/coin-kite-no.webp" style="width:100%;height:100%;left:0;top:0;" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{imageFailed}}" ><span class="fallback" data-bool-hidden="{{!imageFailed}}">NO</span></div>
+ <span class="ring-word word-top">NO</span><span class="ring-word word-right">NO</span><span class="ring-word word-bottom">NO</span><span class="ring-word word-left">NO</span>
+</div>
+</div></div><span class="skin-name">纸鸢少女</span><span class="skin-state">{{skin === 'kite' ? '✓ 正在使用' : skinAccess['kite'] ? '选这一枚' : '余额达0币解锁'}}</span></button><button class="skin-about" data-skin="kite" data-event-tap="showSkinInfo" aria-label="纸鸢少女双面">查看双面</button></div>
+<div class="skin-item"><button class="skin-card {{skin === 'misty' ? 'selected' : ''}}" data-bool-disabled="{{!skinAccess['misty']}}" data-skin="misty" data-event-tap="chooseSkin" aria-label="选择窗台雾城"><div class="skin-pair"><div class="skin-preview">
+<div class="coin-design" style="--coin-tone:#A38B75;--coin-paper:#F4E8DB;--coin-ink:#48392F;--coin-center:#DCE3EB;">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" src="../miniprogram/assets/coin-misty-yes.webp" style="width:100%;height:100%;left:0;top:0;" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{imageFailed}}" ><span class="fallback" data-bool-hidden="{{!imageFailed}}">YES</span></div>
+ <span class="ring-word word-top">YES</span><span class="ring-word word-right">YES</span><span class="ring-word word-bottom">YES</span><span class="ring-word word-left">YES</span>
+</div>
+</div><div class="skin-preview">
+<div class="coin-design" style="--coin-tone:#61748F;--coin-paper:#E3EAF4;--coin-ink:#2B3C56;--coin-center:#D9E2EE;">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" src="../miniprogram/assets/coin-misty-no.webp" style="width:100%;height:100%;left:0;top:0;" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{imageFailed}}" ><span class="fallback" data-bool-hidden="{{!imageFailed}}">NO</span></div>
+ <span class="ring-word word-top">NO</span><span class="ring-word word-right">NO</span><span class="ring-word word-bottom">NO</span><span class="ring-word word-left">NO</span>
+</div>
+</div></div><span class="skin-name">窗台雾城</span><span class="skin-state">{{skin === 'misty' ? '✓ 正在使用' : skinAccess['misty'] ? '选这一枚' : '余额达0币解锁'}}</span></button><button class="skin-about" data-skin="misty" data-event-tap="showSkinInfo" aria-label="窗台雾城双面">查看双面</button></div>
+<div class="skin-item"><button class="skin-card {{skin === 'frost' ? 'selected' : ''}}" data-bool-disabled="{{!skinAccess['frost']}}" data-skin="frost" data-event-tap="chooseSkin" aria-label="选择冷蓝幻蝶"><div class="skin-pair"><div class="skin-preview">
+<div class="coin-design" style="--coin-tone:#526C9C;--coin-paper:#EEF3FF;--coin-ink:#263A61;--coin-center:#101E40;">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" src="../miniprogram/assets/coin-frost-yes.webp" style="width:100%;height:100%;left:0;top:0;" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{imageFailed}}" ><span class="fallback" data-bool-hidden="{{!imageFailed}}">YES</span></div>
+ <span class="ring-word word-top">YES</span><span class="ring-word word-right">YES</span><span class="ring-word word-bottom">YES</span><span class="ring-word word-left">YES</span>
+</div>
+</div><div class="skin-preview">
+<div class="coin-design" style="--coin-tone:#514A78;--coin-paper:#E9E6F3;--coin-ink:#32294F;--coin-center:#15172D;">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" src="../miniprogram/assets/coin-frost-no.webp" style="width:100%;height:100%;left:0;top:0;" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{imageFailed}}" ><span class="fallback" data-bool-hidden="{{!imageFailed}}">NO</span></div>
+ <span class="ring-word word-top">NO</span><span class="ring-word word-right">NO</span><span class="ring-word word-bottom">NO</span><span class="ring-word word-left">NO</span>
+</div>
+</div></div><span class="skin-name">冷蓝幻蝶</span><span class="skin-state">{{skin === 'frost' ? '✓ 正在使用' : skinAccess['frost'] ? '选这一枚' : '余额达0币解锁'}}</span></button><button class="skin-about" data-skin="frost" data-event-tap="showSkinInfo" aria-label="冷蓝幻蝶双面">查看双面</button></div></div>
+<!-- SKIN_CARDS_END -->
+ <div class="skin-info" data-bool-hidden="{{!infoSkin}}">
+  <button class="info-back" data-event-tap="closeSkinInfo">‹ 返回皮肤</button>
+  <span class="info-title">{{infoName}}</span>
+  <div class="info-faces"><div class="info-face"><div class="skin-preview">
+<div class="coin-design" style="{{infoFrontTheme}}">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" data-bound-src="{{infoAsset || asset}}" style="{{infoFrontStyle}}" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{imageFailed}}" ><span class="fallback" data-bool-hidden="{{!imageFailed}}">YES</span></div>
+ <span class="ring-word word-top">YES</span><span class="ring-word word-right">YES</span><span class="ring-word word-bottom">YES</span><span class="ring-word word-left">YES</span>
+</div>
+</div><span>{{infoFront}}</span></div><div class="info-face"><div class="skin-preview">
+<div class="coin-design" style="{{infoBackTheme}}">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" data-bound-src="{{infoBackAsset || backAsset}}" style="{{infoBackStyle}}" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{imageFailed}}" ><span class="fallback" data-bool-hidden="{{!imageFailed}}">NO</span></div>
+ <span class="ring-word word-top">NO</span><span class="ring-word word-right">NO</span><span class="ring-word word-bottom">NO</span><span class="ring-word word-left">NO</span>
+</div>
+</div><span>{{infoBack}}</span></div></div>
+  <button class="info-use" data-bool-disabled="{{infoLocked}}" data-skin="{{infoSkin}}" data-event-tap="chooseSkin">{{infoLocked ? '余额达' + infoUnlock + '币解锁' : '用这一枚'}}</button>
+ </div>
+ </div></div>
+ <div class="background-overlay" data-bool-hidden="{{!backgroundSheet}}"><div class="sheet-backdrop" data-event-tap="closeBackground"></div><div class="background-panel" role="dialog" aria-modal="true" aria-label="更换背景"><div data-bool-hidden="{{cropActive}}">
+  <div class="sheet-heading background-heading">
+   <span class="sheet-title">今天，想用哪张背景？</span>
+   <button class="sheet-close" data-event-tap="closeBackground" aria-label="关闭背景选择">×</button>
+  </div>
+  <button class="background-random {{backgroundRandom ? 'active' : ''}}" data-event-tap="randomizeBackground" aria-pressed="{{backgroundRandom}}">
+   <span>随机模式</span><span class="background-random-state">{{backgroundRandom ? '正在使用' : '每次打开随机换一张'}}</span>
+  </button>
+  <div class="workshop-entry background-workshop">
+   <div class="workshop-entry-copy"><span class="workshop-entry-title">壁纸工坊</span><span>{{wallpaperWorkshopUnlocked ? '上传本机图片' : '余额达 10 币即可解锁'}}</span></div>
+   <button data-event-tap="uploadBackground" data-bool-disabled="{{!wallpaperWorkshopUnlocked}}">{{wallpaperWorkshopUnlocked ? '导入图片' : '未解锁'}}</button>
+  </div>
+  <button class="background-restore" data-bool-hidden="{{!backgroundPrevious}}" data-event-tap="restoreBackground">恢复上一张</button>
+  <div class="background-gallery" scroll-y="{{true}}" aria-label="背景图片">
+   <div class="background-grid">
+    
+    <button data-value="husky" class="background-tile {{!backgroundRandom && backgroundSrc === '/assets/stage-husky-apple.webp' ? 'selected' : ''}}" data-event-tap="backgroundPreset" aria-label="快够到了" aria-pressed="{{!backgroundRandom && backgroundSrc === '/assets/stage-husky-apple.webp'}}">
+     <img  data-bound-src="{{backgroundSheet && !cropActive ? '/assets/stage-husky-apple.webp' : ''}}" webp="{{true}}" mode="aspectFill" aria-data-bool-hidden="true">
+    </button>
+    
+    <button data-value="dusk" class="background-tile {{!backgroundRandom && backgroundSrc === '/assets/backgrounds/dusk.webp' ? 'selected' : ''}}" data-event-tap="backgroundPreset" aria-label="晚霞月桥" aria-pressed="{{!backgroundRandom && backgroundSrc === '/assets/backgrounds/dusk.webp'}}">
+     <img  data-bound-src="{{backgroundSheet && !cropActive ? '/assets/backgrounds/dusk.webp' : ''}}" webp="{{true}}" mode="aspectFill" aria-data-bool-hidden="true">
+    </button>
+    
+    <button data-value="pine-lake" class="background-tile {{!backgroundRandom && backgroundSrc === '/assets/backgrounds/pine-lake.webp' ? 'selected' : ''}}" data-event-tap="backgroundPreset" aria-label="松林蓝湖" aria-pressed="{{!backgroundRandom && backgroundSrc === '/assets/backgrounds/pine-lake.webp'}}">
+     <img  data-bound-src="{{backgroundSheet && !cropActive ? '/assets/backgrounds/pine-lake.webp' : ''}}" webp="{{true}}" mode="aspectFill" aria-data-bool-hidden="true">
+    </button>
+    
+    <button data-value="snow-birds" class="background-tile {{!backgroundRandom && backgroundSrc === '/assets/backgrounds/snow-birds.webp' ? 'selected' : ''}}" data-event-tap="backgroundPreset" aria-label="雪山飞鸟" aria-pressed="{{!backgroundRandom && backgroundSrc === '/assets/backgrounds/snow-birds.webp'}}">
+     <img  data-bound-src="{{backgroundSheet && !cropActive ? '/assets/backgrounds/snow-birds.webp' : ''}}" webp="{{true}}" mode="aspectFill" aria-data-bool-hidden="true">
+    </button>
+    
+    <button data-value="pottery" class="background-tile {{!backgroundRandom && backgroundSrc === '/assets/backgrounds/pottery.webp' ? 'selected' : ''}}" data-event-tap="backgroundPreset" aria-label="樱花海边陶艺室" aria-pressed="{{!backgroundRandom && backgroundSrc === '/assets/backgrounds/pottery.webp'}}">
+     <img  data-bound-src="{{backgroundSheet && !cropActive ? '/assets/backgrounds/pottery.webp' : ''}}" webp="{{true}}" mode="aspectFill" aria-data-bool-hidden="true">
+    </button>
+    
+    <button data-value="courtyard" class="background-tile {{!backgroundRandom && backgroundSrc === '/assets/backgrounds/courtyard.webp' ? 'selected' : ''}}" data-event-tap="backgroundPreset" aria-label="云下蓝色庭院" aria-pressed="{{!backgroundRandom && backgroundSrc === '/assets/backgrounds/courtyard.webp'}}">
+     <img  data-bound-src="{{backgroundSheet && !cropActive ? '/assets/backgrounds/courtyard.webp' : ''}}" webp="{{true}}" mode="aspectFill" aria-data-bool-hidden="true">
+    </button>
+    
+    <button data-value="stairs" class="background-tile {{!backgroundRandom && backgroundSrc === '/assets/backgrounds/stairs.webp' ? 'selected' : ''}}" data-event-tap="backgroundPreset" aria-label="下楼去看海" aria-pressed="{{!backgroundRandom && backgroundSrc === '/assets/backgrounds/stairs.webp'}}">
+     <img  data-bound-src="{{backgroundSheet && !cropActive ? '/assets/backgrounds/stairs.webp' : ''}}" webp="{{true}}" mode="aspectFill" aria-data-bool-hidden="true">
+    </button>
+    
+    <button data-value="bedroom" class="background-tile {{!backgroundRandom && backgroundSrc === '/assets/backgrounds/bedroom.webp' ? 'selected' : ''}}" data-event-tap="backgroundPreset" aria-label="海风吹进卧室" aria-pressed="{{!backgroundRandom && backgroundSrc === '/assets/backgrounds/bedroom.webp'}}">
+     <img  data-bound-src="{{backgroundSheet && !cropActive ? '/assets/backgrounds/bedroom.webp' : ''}}" webp="{{true}}" mode="aspectFill" aria-data-bool-hidden="true">
+    </button>
+    
+    <button data-value="peach" class="background-tile {{!backgroundRandom && backgroundSrc === '/assets/backgrounds/peach.webp' ? 'selected' : ''}}" data-event-tap="backgroundPreset" aria-label="窗边水蜜桃" aria-pressed="{{!backgroundRandom && backgroundSrc === '/assets/backgrounds/peach.webp'}}">
+     <img  data-bound-src="{{backgroundSheet && !cropActive ? '/assets/backgrounds/peach.webp' : ''}}" webp="{{true}}" mode="aspectFill" aria-data-bool-hidden="true">
+    </button>
+    
+    <button data-value="coast" class="background-tile {{!backgroundRandom && backgroundSrc === '/assets/backgrounds/coast.webp' ? 'selected' : ''}}" data-event-tap="backgroundPreset" aria-label="海岸小路" aria-pressed="{{!backgroundRandom && backgroundSrc === '/assets/backgrounds/coast.webp'}}">
+     <img  data-bound-src="{{backgroundSheet && !cropActive ? '/assets/backgrounds/coast.webp' : ''}}" webp="{{true}}" mode="aspectFill" aria-data-bool-hidden="true">
+    </button>
+    
+    <button data-value="laundry" class="background-tile {{!backgroundRandom && backgroundSrc === '/assets/backgrounds/laundry.webp' ? 'selected' : ''}}" data-event-tap="backgroundPreset" aria-label="晒衣露台" aria-pressed="{{!backgroundRandom && backgroundSrc === '/assets/backgrounds/laundry.webp'}}">
+     <img  data-bound-src="{{backgroundSheet && !cropActive ? '/assets/backgrounds/laundry.webp' : ''}}" webp="{{true}}" mode="aspectFill" aria-data-bool-hidden="true">
+    </button>
+    
+    <button data-value="sleeping-cat" class="background-tile {{!backgroundRandom && backgroundSrc === '/assets/backgrounds/sleeping-cat.webp' ? 'selected' : ''}}" data-event-tap="backgroundPreset" aria-label="小猫午睡" aria-pressed="{{!backgroundRandom && backgroundSrc === '/assets/backgrounds/sleeping-cat.webp'}}">
+     <img  data-bound-src="{{backgroundSheet && !cropActive ? '/assets/backgrounds/sleeping-cat.webp' : ''}}" webp="{{true}}" mode="aspectFill" aria-data-bool-hidden="true">
+    </button>
+    
+    <button data-value="blossoms" class="background-tile {{!backgroundRandom && backgroundSrc === '/assets/backgrounds/blossoms.webp' ? 'selected' : ''}}" data-event-tap="backgroundPreset" aria-label="粉花透光" aria-pressed="{{!backgroundRandom && backgroundSrc === '/assets/backgrounds/blossoms.webp'}}">
+     <img  data-bound-src="{{backgroundSheet && !cropActive ? '/assets/backgrounds/blossoms.webp' : ''}}" webp="{{true}}" mode="aspectFill" aria-data-bool-hidden="true">
+    </button>
+    
+    <button data-value="moon" class="background-tile {{!backgroundRandom && backgroundSrc === '/assets/backgrounds/moon.webp' ? 'selected' : ''}}" data-event-tap="backgroundPreset" aria-label="叶间弯月" aria-pressed="{{!backgroundRandom && backgroundSrc === '/assets/backgrounds/moon.webp'}}">
+     <img  data-bound-src="{{backgroundSheet && !cropActive ? '/assets/backgrounds/moon.webp' : ''}}" webp="{{true}}" mode="aspectFill" aria-data-bool-hidden="true">
+    </button>
+    
+    <button data-value="road" class="background-tile {{!backgroundRandom && backgroundSrc === '/assets/backgrounds/road.webp' ? 'selected' : ''}}" data-event-tap="backgroundPreset" aria-label="落日公路" aria-pressed="{{!backgroundRandom && backgroundSrc === '/assets/backgrounds/road.webp'}}">
+     <img  data-bound-src="{{backgroundSheet && !cropActive ? '/assets/backgrounds/road.webp' : ''}}" webp="{{true}}" mode="aspectFill" aria-data-bool-hidden="true">
+    </button>
+    
+    <button data-value="autumn-lake" class="background-tile {{!backgroundRandom && backgroundSrc === '/assets/backgrounds/autumn-lake.webp' ? 'selected' : ''}}" data-event-tap="backgroundPreset" aria-label="雪峰秋湖" aria-pressed="{{!backgroundRandom && backgroundSrc === '/assets/backgrounds/autumn-lake.webp'}}">
+     <img  data-bound-src="{{backgroundSheet && !cropActive ? '/assets/backgrounds/autumn-lake.webp' : ''}}" webp="{{true}}" mode="aspectFill" aria-data-bool-hidden="true">
+    </button>
+    
+    <button data-value="bridge" class="background-tile {{!backgroundRandom && backgroundSrc === '/assets/backgrounds/bridge.webp' ? 'selected' : ''}}" data-event-tap="backgroundPreset" aria-label="秋水石桥" aria-pressed="{{!backgroundRandom && backgroundSrc === '/assets/backgrounds/bridge.webp'}}">
+     <img  data-bound-src="{{backgroundSheet && !cropActive ? '/assets/backgrounds/bridge.webp' : ''}}" webp="{{true}}" mode="aspectFill" aria-data-bool-hidden="true">
+    </button>
+    
+    <button data-value="sunset-glass" class="background-tile {{!backgroundRandom && backgroundSrc === '/assets/backgrounds/sunset-glass.webp' ? 'selected' : ''}}" data-event-tap="backgroundPreset" aria-label="杯中落日" aria-pressed="{{!backgroundRandom && backgroundSrc === '/assets/backgrounds/sunset-glass.webp'}}">
+     <img  data-bound-src="{{backgroundSheet && !cropActive ? '/assets/backgrounds/sunset-glass.webp' : ''}}" webp="{{true}}" mode="aspectFill" aria-data-bool-hidden="true">
+    </button>
+    
+   </div>
+  </div>
+ </div><div data-bool-hidden="{{!cropActive}}"><span class="background-note">按舞台比例裁剪，拖动图片调整位置</span><div class="crop-frame" style="{{cropFrameStyle}}" data-event-touchstart="cropStart" data-event-touchmove="cropMove" data-event-touchend="cropEnd" data-event-touchcancel="cropEnd"><img  class="crop-image" data-bound-src="{{cropSrc}}" style="{{cropImageStyle}}" mode="scaleToFill"><div class="crop-cross"></div></div><div class="crop-pan"><button data-x="-1" data-event-tap="cropPan" aria-label="图片向左">←</button><button data-y="-1" data-event-tap="cropPan" aria-label="图片向上">↑</button><button data-y="1" data-event-tap="cropPan" aria-label="图片向下">↓</button><button data-x="1" data-event-tap="cropPan" aria-label="图片向右">→</button></div><div class="crop-scale"><span>缩放 {{cropZoom}}%</span><input type="range"  min="100" max="300" step="5" value="{{cropZoom}}" data-event-input="cropZoom" data-event-change="cropZoom" aria-label="背景缩放"></div><div class="crop-actions"><button data-event-tap="cancelCrop" data-bool-disabled="{{backgroundBusy}}">取消</button><button data-event-tap="confirmCrop" data-bool-disabled="{{backgroundBusy}}">{{backgroundBusy ? '正在保存…' : '确认背景'}}</button></div></div><canvas type="2d" id="background-export" class="background-export"></canvas></div></div>
+
+ <div class="workshop-overlay" data-bool-hidden="{{!workshopSheet}}"><div class="workshop-panel" role="dialog" aria-modal="true" aria-label="硬币工坊"><div class="sheet-heading"><span class="sheet-title">做一枚自己的硬币</span><button class="sheet-close" data-event-tap="closeWorkshop" data-bool-disabled="{{workshopBusy}}" aria-label="关闭硬币工坊">×</button></div>
+ <div data-bool-hidden="{{workshopCropActive}}"><span class="workshop-note">已永久开放，不扣币 · 作品仅存本机</span><div class="workshop-preview"><div class="workshop-face"><div class="skin-preview">
+<div class="coin-design" style="{{workshopTheme}}">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" data-bound-src="{{workshopFrontArt}}" style="width:100%;height:100%;left:0;top:0;" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{false}}" ><span class="fallback" data-bool-hidden="{{!false}}">YES</span></div>
+ <span class="ring-word word-top">YES</span><span class="ring-word word-right">YES</span><span class="ring-word word-bottom">YES</span><span class="ring-word word-left">YES</span>
+</div>
+</div><button data-side="front" data-event-tap="uploadWorkshop">{{workshopFront ? '更换 YES 图' : '上传 YES 图'}}</button></div><div class="workshop-face"><div class="skin-preview">
+<div class="coin-design" style="{{workshopTheme}}">
+ <div class="coin-band"></div>
+ <div class="coin-portrait"><img  webp="{{true}}" class="sprite" data-bound-src="{{workshopBackArt}}" style="width:100%;height:100%;left:0;top:0;" mode="scaleToFill" data-event-error="imageError" data-bool-hidden="{{false}}" ><span class="fallback" data-bool-hidden="{{!false}}">NO</span></div>
+ <span class="ring-word word-top">NO</span><span class="ring-word word-right">NO</span><span class="ring-word word-bottom">NO</span><span class="ring-word word-left">NO</span>
+</div>
+</div><button data-side="back" data-event-tap="uploadWorkshop">{{workshopBack ? '更换 NO 图' : '上传 NO 图'}}</button></div></div><button class="reuse-front" data-event-tap="reuseWorkshopFront" data-bool-disabled="{{!workshopFront}}">NO 面复用 YES 图</button><span class="workshop-note">给两面选同一款鲜艳币环</span><div class="workshop-colors"><button class="workshop-color {{workshopColor === 'orange' ? 'selected' : ''}}" data-color="orange" data-event-tap="workshopPalette" aria-label="币环鲜橙"><div class="ring-swatch" style="background:#F47B28"></div><span>鲜橙</span></button><button class="workshop-color {{workshopColor === 'red' ? 'selected' : ''}}" data-color="red" data-event-tap="workshopPalette" aria-label="币环朱红"><div class="ring-swatch" style="background:#ED4D43"></div><span>朱红</span></button><button class="workshop-color {{workshopColor === 'pink' ? 'selected' : ''}}" data-color="pink" data-event-tap="workshopPalette" aria-label="币环莓粉"><div class="ring-swatch" style="background:#EE6A9D"></div><span>莓粉</span></button><button class="workshop-color {{workshopColor === 'purple' ? 'selected' : ''}}" data-color="purple" data-event-tap="workshopPalette" aria-label="币环紫罗兰"><div class="ring-swatch" style="background:#9064D5"></div><span>紫罗兰</span></button><button class="workshop-color {{workshopColor === 'blue' ? 'selected' : ''}}" data-color="blue" data-event-tap="workshopPalette" aria-label="币环晴蓝"><div class="ring-swatch" style="background:#4088DC"></div><span>晴蓝</span></button><button class="workshop-color {{workshopColor === 'teal' ? 'selected' : ''}}" data-color="teal" data-event-tap="workshopPalette" aria-label="币环湖青"><div class="ring-swatch" style="background:#20A6A1"></div><span>湖青</span></button><button class="workshop-color {{workshopColor === 'green' ? 'selected' : ''}}" data-color="green" data-event-tap="workshopPalette" aria-label="币环青绿"><div class="ring-swatch" style="background:#5CA63D"></div><span>青绿</span></button><button class="workshop-color {{workshopColor === 'gold' ? 'selected' : ''}}" data-color="gold" data-event-tap="workshopPalette" aria-label="币环灿金"><div class="ring-swatch" style="background:#EDB62E"></div><span>灿金</span></button></div><span class="workshop-note">预览已按内圆裁切，图不会压住 YES／NO。最多保存8枚。</span><button class="workshop-save" data-event-tap="saveWorkshop" data-bool-disabled="{{workshopBusy || !workshopFront || !workshopBack}}">{{workshopBusy ? '正在保存…' : '保存并使用这枚'}}</button></div>
+ <div data-bool-hidden="{{!workshopCropActive}}"><span class="workshop-note">{{workshopSide}} 面 · 拖动图片，把主体留在圆内</span><div class="workshop-crop" style="{{workshopCropFrameStyle}}" data-event-touchstart="workshopCropStart" data-event-touchmove="workshopCropMove" data-event-touchend="workshopCropEnd" data-event-touchcancel="workshopCropEnd"><img  data-bound-src="{{workshopCropSrc}}" class="workshop-crop-image" style="{{workshopCropImageStyle}}" mode="scaleToFill"></div><div class="crop-pan"><button data-x="-1" data-event-tap="workshopPan" aria-label="裁图向左">←</button><button data-y="-1" data-event-tap="workshopPan" aria-label="裁图向上">↑</button><button data-y="1" data-event-tap="workshopPan" aria-label="裁图向下">↓</button><button data-x="1" data-event-tap="workshopPan" aria-label="裁图向右">→</button></div><div class="crop-scale"><span>缩放 {{workshopZoom}}%</span><input type="range"  min="100" max="300" step="5" value="{{workshopZoom}}" data-event-input="workshopZoom" data-event-change="workshopZoom" aria-label="币图缩放"></div><div class="crop-actions"><button data-event-tap="cancelWorkshopCrop" data-bool-disabled="{{workshopBusy}}">取消裁剪</button><button data-event-tap="confirmWorkshopCrop" data-bool-disabled="{{workshopBusy}}">{{workshopBusy ? '正在裁剪…' : '确认此面'}}</button></div></div><span class="workshop-error" data-bool-hidden="{{!workshopError}}" aria-live="assertive">{{workshopError}}</span><canvas type="2d" id="workshop-export" class="background-export" aria-data-bool-hidden="true"></canvas></div></div>
+
+</div>
+
+<div class="coin-shell-timer" data-bool-hidden="{{!shellActive || skinSheet || backgroundSheet}}" data-event-tap="navTimer" role="button" aria-label="打开当前倒计时"><div><span>{{shellActive ? shellActive.title : ''}}</span><span>{{shellActive && shellActive.ready ? '领取硬币' : shellActive ? shellActive.clock : ''}}</span></div><div class="shell-progress"><div style="width:{{shellActive ? shellActive.percent : 0}}%"></div></div></div>
+<span class="coin-shell-error" data-bool-hidden="{{!shellError}}">{{shellError}}</span>
+<div class="coin-shell-nav primary-nav" data-bool-hidden="{{skinSheet || backgroundSheet}}"><button class="current" aria-current="page" aria-label="抛币"><img  class="nav-symbol" src="../miniprogram/assets/nav-icons/coin-active.svg" mode="aspectFit" aria-data-bool-hidden="true" ><span>抛币</span></button><button data-event-tap="navHabits" aria-label="翻篇水面"><img  class="nav-symbol" src="../miniprogram/assets/nav-icons/turn.svg" mode="aspectFit" aria-data-bool-hidden="true" ><span>翻篇水面</span></button><button data-event-tap="navLedger" aria-label="时间歌单"><img  class="nav-symbol" src="../miniprogram/assets/nav-icons/heart.svg" mode="aspectFit" aria-data-bool-hidden="true" ><span>时间歌单</span></button>
+  <button data-event-tap="navFocus"><img  class="nav-symbol" src="../miniprogram/assets/nav-icons/focus.svg" mode="aspectFit" aria-data-bool-hidden="true"><span>关注</span></button>
+</div>
+</main><script src="../miniprogram/utils/decision.js"></script><script src="../miniprogram/utils/skins.js"></script><script src="../miniprogram/utils/cat-controller.js"></script><script src="../miniprogram/utils/browser-gesture.js"></script><script src="../miniprogram/utils/coin-unlocks.js"></script><script src="../miniprogram/utils/stage-background.js"></script><script src="../miniprogram/utils/coin-workshop.js"></script><script src="../miniprogram/utils/focus-store.js"></script><script src="../miniprogram/utils/habit-store.js"></script><script src="../miniprogram/utils/coin-shell.js"></script><script src="../miniprogram/utils/workshop-shell.js"></script><script src="./app.js"></script></body></html>

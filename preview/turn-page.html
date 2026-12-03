@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="icon" href="../miniprogram/assets/nav-icons/coin.svg"><meta name="viewport" content="width=device-width,initial-scale=1"><title>翻篇水面 · 抛个决定</title><link rel="stylesheet" href="./turn-page.css"></head><body><main id="turn-root"></main><template id="turn-template"><div class="water-page {{side}}" style="{{headerStyle}}">
+ <img  class="water-art" src="../miniprogram/assets/turn-spring-water.webp" webp="{{true}}" mode="aspectFill" aria-data-hidden="true">
+ <img  class="water-ripples" src="../miniprogram/assets/turn-spring-ripple.webp" webp="{{true}}" mode="aspectFit" aria-data-hidden="true">
+ <img  class="water-leaves" src="../miniprogram/assets/turn-spring-lotus.webp" webp="{{true}}" mode="aspectFit" aria-data-hidden="true">
+ <img  class="water-page-edge" src="../miniprogram/assets/turn-spring-page-edge.webp" webp="{{true}}" mode="aspectFit" aria-data-hidden="true">
+ <canvas id="waterFx" class="water-fx" type="2d" aria-data-hidden="true"></canvas>
+ <div class="page-head">
+  <span class="title">情绪水面</span>
+  <div class="head-actions">
+   <button class="head-btn" data-bind-tap="openConcept" aria-label="设计理念">?</button>
+   <button class="head-btn add" data-bind-tap="openAdd" aria-label="添加气泡">＋</button>
+  </div>
+ </div>
+ <div class="side-tabs" role="group" aria-label="情绪方向">
+  <button class="{{side === 'heavy' ? 'active' : ''}}" data-side="heavy" data-bind-tap="selectSide" aria-pressed="{{side === 'heavy'}}">Yes · 是这样</button>
+  <button class="{{side === 'light' ? 'active' : ''}}" data-side="light" data-bind-tap="selectSide" aria-pressed="{{side === 'light'}}">And · 然后呢？</button>
+ </div>
+ <div class="bubble-field" aria-label="轻推气泡或划动水面">
+  <div class="pond-koi" style="{{koiStyle}}" aria-data-hidden="true">
+   <img  class="koi-swim-strip" src="{{side === 'heavy' ? '/assets/turn-koi-black-swim.webp' : '/assets/turn-koi-red-swim.webp'}}" mode="scaleToFill" webp="{{true}}" aria-data-hidden="true">
+  </div>
+  <div class="water-hit" data-bind-touchstart="waterStart" data-catch-touchmove="waterMove" data-bind-touchend="waterEnd" data-bind-touchcancel="waterEnd"></div>
+  <div data-for="{{bubbles}}"  class="bubble-slot" data-bubble-slot="{{item.id}}" style="{{poses[item.id]}}">
+   <button id="bubble-{{item.id}}" class="mood-bubble kind-{{item.kind}} {{popping[item.id] ? 'popping' : ''}}" data-id="{{item.id}}" data-bind-touchstart="bubbleStart" data-catch-touchmove="bubbleMove" data-bind-touchend="bubbleEnd" data-bind-touchcancel="bubbleCancel" data-bind-tap="pop" aria-label="{{item.kind === 'word' ? item.text : item.face}}，点按让它散开">
+    <div class="bubble-surface" aria-data-hidden="true"></div>
+    <div class="bubble-copy">
+     <span data-if="{{item.kind === 'face'}}" class="face">{{item.face}}</span>
+     <div data-if="{{item.kind === 'word'}}" class="word">
+      <span>{{item.line1}}</span><span data-hidden="{{!item.line2}}">{{item.line2}}</span><span data-hidden="{{!item.line3}}">{{item.line3}}</span>
+     </div>
+    </div>
+   </button>
+   <button data-if="{{item.custom}}" class="delete" data-hidden="{{popping[item.id] || false}}" data-id="{{item.id}}" data-catch-tap="remove" aria-label="删除这组气泡"><span>×</span></button>
+  </div>
+ </div>
+ <span class="feedback" aria-live="polite">{{feedback}}</span>
+ <div class="bottom-nav primary-nav"><button data-tab="coin" data-bind-tap="nav"><img  class="nav-symbol" src="../miniprogram/assets/nav-icons/coin.svg" mode="aspectFit" aria-data-hidden="true"><span>抛币</span></button><button class="current" aria-current="page"><img  class="nav-symbol" src="../miniprogram/assets/nav-icons/turn-active.svg" mode="aspectFit" aria-data-hidden="true"><span>翻篇水面</span></button><button data-tab="time" data-bind-tap="nav"><img  class="nav-symbol" src="../miniprogram/assets/nav-icons/heart.svg" mode="aspectFit" aria-data-hidden="true"><span>时间歌单</span></button>
+  <button data-tab="focus" data-bind-tap="nav"><img  class="nav-symbol" src="../miniprogram/assets/nav-icons/focus.svg" mode="aspectFit" aria-data-hidden="true"><span>关注</span></button>
+</div>
+ <div class="sheet-mask" data-hidden="{{modal !== 'add'}}" data-bind-tap="close"><div class="sheet" data-catch-tap="stop"><span class="sheet-title">放一颗自己的气泡</span><span class="field-label">文字气泡 · 1–12字</span><input  value="{{formText}}" data-field="formText" data-bind-input="field" maxlength="12" placeholder="{{side === 'heavy' ? '比如：焦虑' : '比如：松弛'}}"><span class="error">{{error}}</span><button class="save" data-bind-tap="save">放进水面</button><button class="cancel" data-bind-tap="close">取消</button></div></div>
+ <div class="sheet-mask" data-hidden="{{modal !== 'concept'}}" data-bind-tap="close"><div class="sheet concept-sheet" data-catch-tap="stop">
+  <span class="sheet-title">为什么这样设计？</span>
+  <div class="concept-body">
+   <span class="concept-p">我是莹莹呀 (￣▽￣)／ 以前我也老爱跟自己的情绪死磕，后来慢慢摸出点小门道，就做成了这片水面：</span>
+   <span class="concept-h">1. 为什么把情绪做成「泡泡」？</span>
+   <span class="concept-p">以前一遇到烦心事，越想理清楚越觉得乱。有天盯着鱼缸里的水发呆，我突然想，要是能把「慌了」「想偷懒」变成水面上的小泡泡就好了——也不用讲道理，手指点一下“啵”地散开，心里好像也能跟着松一口气。</span>
+   <span class="concept-h">2. Yes · 为什么戳破会掉出另一句话？</span>
+   <span class="concept-p">记得有回上台前我紧张到手心全是汗，满脑子都想找借口溜掉。后来朋友跟我说：“心跳这么快不是因为胆小，是身体在帮你往脑子里多供血呢，说明你很看重这件事。”我一下子愣住，慌劲儿居然散了大半。所以我也把这些换个角度的小话藏进了泡泡里，难受的时候戳一戳，它其实没那么吓人。</span>
+   <span class="concept-h">3. And · 为什么正向泡泡要挂着人物？</span>
+   <span class="concept-p">状态不好时，干巴巴对自己喊“加油”其实挺假的，连我自己都哄不住。但有次熬夜赶东西烦得不行，脑子里忽然想起狐狸尼克那副慢悠悠的样子，我学着往椅背上一靠，心居然真的静下来了。所以想松弛时就想想尼克，想清醒时就想想鲁迅，借个喜欢的人物站一会儿，比一个人干熬舒服多啦。</span>
+  </div>
+  <button class="save" data-bind-tap="close">那我也去戳两颗 (๑•̀ㅂ•́)و✧</button>
+ </div></div>
+</div>
+</template><script src="../miniprogram/utils/coin-unlocks.js"></script><script src="../miniprogram/utils/stage-background.js"></script><script src="../miniprogram/utils/coin-workshop.js"></script><script src="../miniprogram/utils/focus-store.js"></script><script src="../miniprogram/utils/habit-store.js"></script><script src="../miniprogram/utils/turn-page-store.js"></script><script src="../miniprogram/utils/turn-page-fx.js"></script><script src="../miniprogram/utils/turn-page-controller.js"></script><script src="./turn-page.js"></script></body></html>
