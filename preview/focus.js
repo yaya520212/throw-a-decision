@@ -146,7 +146,7 @@ root.addEventListener('keydown', event => {
   if (!page.data.dialog || event.isComposing) return;
   if (event.key === 'Escape') page.closeDialog();
   if (event.key === 'Tab') {
-    const controls = [...root.querySelectorAll('.focus-dialog button, .focus-dialog input, .focus-dialog textarea')];
+    const controls = [...root.querySelectorAll('.focus-dialog button:not(:disabled), .focus-dialog input, .focus-dialog textarea')];
     const current = controls.indexOf(document.activeElement);
     if (current === -1 || (event.shiftKey ? current === 0 : current === controls.length - 1)) {
       event.preventDefault();

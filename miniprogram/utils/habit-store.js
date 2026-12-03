@@ -34,7 +34,7 @@ function event(s,i,kind,cents,token,extra={},undoable=true){if(token&&s.entries.
 const api={
  ...focus.create({
   read:()=>read()||clone(state), mutate, makeId:id, balance, dayKey, now,
-  append:(s,item,kind,cents)=>event(s,{id:item.id,title:item.name},kind,cents,null,{source:'focus'},false),
+  append:(s,item,kind,cents,timing)=>event(s,{id:item.id,title:item.name},kind,cents,null,{source:'focus',...timing},false),
  }),
  reload(){const s=read();if(s){if(sync(s)){try{io.write(clone(s));}catch(e){throw Error('本机解锁状态保存失败，请重试');}}state=s;}if(state.active&&state.active.status!=='ready'&&now()>=state.active.deadline)mutate(s=>{if(s.active&&now()>=s.active.deadline)s.active.status='ready';});return api.snapshot();},
  snapshot(){return {...clone(state),balance:balance(state)/100,...unlocks.resolve(balance(state),state.unlockedSkins)};},

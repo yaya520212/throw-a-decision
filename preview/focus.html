@@ -19,6 +19,9 @@
     </div>
     <div class="focus-toolbar">
       <button class="add-focus" data-bind-tap="openAdd">＋ 新增关注项</button>
+      <button class="all-notes-button" data-bind-tap="openAllNotes" aria-label="全部收藏便签，共{{totalNoteCount}}张">
+        <span>便签本</span><span class="all-notes-count">{{totalNoteCount}}</span>
+      </button>
       <button class="sort-toggle {{sortMode ? 'is-sorting' : ''}}" data-bind-tap="toggleSortMode" aria-pressed="{{sortMode}}">
         <span aria-data-hidden="true">{{sortMode ? '✓' : '⇅'}}</span>
         <span>{{sortMode ? '完成' : '排序'}}</span>
@@ -35,7 +38,6 @@
         </button>
         <div class="focus-identity">
           <span class="focus-name">{{item.name}}</span>
-          <span class="focus-kind {{item.kind}}">{{item.kind === 'investment' ? '🌱 存进小金库' : '🔥 花掉消耗'}}</span>
         </div>
         <button class="follow-toggle {{item.followed ? 'followed' : ''}}" data-id="{{item.id}}" data-bind-tap="toggleFollow" aria-pressed="{{item.followed}}" aria-label="{{item.followed ? '已关注，点击取消关注' : '关注'}}{{item.name}}">{{item.followed ? '✓ 已关注' : '+ 关注'}}</button>
       </div>
@@ -43,29 +45,19 @@
         <span class="bio-copy">{{item.bio || '写一句简介'}}</span>
         <span class="bio-pencil" aria-data-hidden="true">✎</span>
       </button>
-      <div class="vault-strip" data-if="{{item.kind === 'investment'}}">
-        <span class="vault-badge">小金库 <span class="vault-value">{{item.vault}} 币</span></span>
-        <span class="vault-total">已投 {{item.invested}} 币</span>
-        <div class="vault-progress" aria-label="今日投币 {{item.depositsToday}} / {{depositLimit}} 次">
-          <span aria-data-hidden="true">今日 {{item.depositsToday}}/{{depositLimit}}</span>
-          <div class="vault-meter" aria-data-hidden="true">
-            <div class="vault-step {{item.depositsToday >= 1 ? 'filled' : ''}}"></div>
-            <div class="vault-step {{item.depositsToday >= 2 ? 'filled' : ''}}"></div>
-          </div>
-        </div>
-      </div>
       <div class="focus-actions">
         <button class="like-action {{item.likes > 0 ? 'has-likes' : ''}}" data-id="{{item.id}}" data-bind-tap="like" aria-label="点赞{{item.name}}，已有{{item.likes}}次点赞">
-          <span class="action-icon" aria-data-hidden="true">👍</span>
+          <image class="action-icon" src="{{item.likes > 0 ? '/assets/nav-icons/focus-like-active.svg' : '/assets/nav-icons/focus-like.svg'}}" mode="aspectFit" aria-data-hidden="true"/>
           <span>{{item.likes}}</span>
         </button>
-        <div class="fund-actions" aria-label="投币">
-          <div class="fund-icon" aria-data-hidden="true"><span class="coin-face">币</span></div>
-          <button class="fund-action" data-id="{{item.id}}" data-amount="1" data-bind-tap="fund" data-disabled="{{balance < 1}}">投1币</button>
-          <button class="fund-action" data-id="{{item.id}}" data-amount="2" data-bind-tap="fund" data-disabled="{{balance < 2}}">投2币</button>
-        </div>
-        <button class="withdraw-action" data-if="{{item.kind === 'investment'}}" data-id="{{item.id}}" data-bind-tap="withdraw" data-disabled="{{!item.vault}}">取出</button>
-        <span class="spent-total" data-if="{{item.kind === 'consumption'}}">已投 {{item.invested}} 币</span>
+        <button class="fund-action" data-id="{{item.id}}" data-bind-tap="openFund" aria-label="向{{item.name}}投币，已投{{item.invested}}币">
+          <span class="coin-face action-coin" aria-data-hidden="true">币</span>
+          <span>{{item.invested}}</span>
+        </button>
+        <button class="note-action {{item.noteCount > 0 ? 'has-notes' : ''}}" data-id="{{item.id}}" data-bind-tap="openNotes" aria-label="收藏{{item.name}}的便签，已有{{item.noteCount}}张">
+          <img  class="action-icon" src="../miniprogram/assets/nav-icons/focus-star.svg" mode="aspectFit" aria-data-hidden="true">
+          <span>{{item.noteCount}}</span>
+        </button>
       </div>
       <div class="focus-sort" data-if="{{sortMode}}">
         <button data-id="{{item.id}}" data-direction="top" data-bind-tap="move" data-disabled="{{index === 0}}">置顶</button>
@@ -77,20 +69,73 @@
 
   <div class="focus-error" data-hidden="{{!error}}" role="status">{{error}}</div>
   <div class="bottom-nav focus-nav primary-nav">
-    <button data-tab="coin" data-bind-tap="nav"><img  class="nav-symbol" src="../miniprogram/assets/nav-icons/coin.svg" mode="aspectFit" aria-data-hidden="true"><span>抛币</span></button>
-    <button data-tab="turn" data-bind-tap="nav"><img  class="nav-symbol" src="../miniprogram/assets/nav-icons/turn.svg" mode="aspectFit" aria-data-hidden="true"><span>翻篇水面</span></button>
-    <button data-tab="habits" data-bind-tap="nav"><img  class="nav-symbol" src="../miniprogram/assets/nav-icons/heart.svg" mode="aspectFit" aria-data-hidden="true"><span>时间歌单</span></button>
+    <button data-tab="coin" data-bind-tap="nav"><img  class="nav-symbol" src="../miniprogram/assets/nav-icons/coin.svg" mode="aspectFit" aria-data-hidden="true"><span>决策</span></button>
+    <button data-tab="turn" data-bind-tap="nav"><img  class="nav-symbol" src="../miniprogram/assets/nav-icons/turn.svg" mode="aspectFit" aria-data-hidden="true"><span>情绪</span></button>
+    <button data-tab="habits" data-bind-tap="nav"><img  class="nav-symbol" src="../miniprogram/assets/nav-icons/heart.svg" mode="aspectFit" aria-data-hidden="true"><span>时间</span></button>
     <button class="current" aria-current="page"><img  class="nav-symbol" src="../miniprogram/assets/nav-icons/focus-active.svg" mode="aspectFit" aria-data-hidden="true"><span>关注</span></button>
   </div>
 
   <div class="focus-shade" data-hidden="{{!dialog}}" data-bind-tap="closeDialog">
-    <div class="focus-dialog" data-catch-tap="stop" role="dialog" aria-modal="true" aria-label="{{dialog === 'help' ? '关注玩法' : dialog === 'add' ? '新增关注项' : '编辑简介'}}">
+    <div class="focus-dialog {{dialog === 'fund' ? 'fund-dialog' : ''}} {{dialog === 'notes' || dialog === 'allNotes' ? 'note-dialog' : ''}}" data-catch-tap="stop" role="dialog" aria-modal="true" aria-label="{{dialog === 'fund' ? '投币' : dialog === 'notes' ? '云边手账' : dialog === 'allNotes' ? '全部收藏便签' : dialog === 'help' ? '关注玩法' : dialog === 'add' ? '新增关注项' : '编辑简介'}}">
       <button class="dialog-close" data-bind-tap="closeDialog" aria-label="关闭">×</button>
+      <div data-if="{{dialog === 'fund'}}">
+        <span class="dialog-title fund-title">给「{{fundTarget.name}}」投币</span>
+        <span class="fund-rule" data-if="{{fundTarget.kind === 'investment'}}">{{investmentLockText}}</span>
+        <span class="fund-rule" data-if="{{fundTarget.kind === 'investment'}}">今日已投 {{fundTarget.depositsToday}}/{{depositLimit}} 次</span>
+        <span class="fund-rule" data-if="{{fundTarget.kind === 'consumption'}}">这次投出的硬币会直接花掉。</span>
+        <div class="fund-balance">可用硬币 <span class="fund-balance-value">{{balance}} 币</span></div>
+        <div class="fund-options">
+          <button class="fund-option {{fundAmount === 1 ? 'selected' : ''}}" data-bind-tap="chooseFundAmount" data-amount="1" data-disabled="{{balance < 1}}" aria-pressed="{{fundAmount === 1}}">
+            <img  class="fund-art" src="../miniprogram/assets/focus/coin-one.webp" mode="aspectFit" webp="{{true}}" aria-data-hidden="true">
+            <span>1 个硬币</span>
+            <span class="fund-insufficient" data-if="{{balance < 1}}">余额不足</span>
+          </button>
+          <button class="fund-option {{fundAmount === 2 ? 'selected' : ''}}" data-bind-tap="chooseFundAmount" data-amount="2" data-disabled="{{balance < 2}}" aria-pressed="{{fundAmount === 2}}">
+            <img  class="fund-art" src="../miniprogram/assets/focus/coin-two.webp" mode="aspectFit" webp="{{true}}" aria-data-hidden="true">
+            <span>2 个硬币</span>
+            <span class="fund-insufficient" data-if="{{balance < 2}}">余额不足</span>
+          </button>
+        </div>
+        <span class="form-error" data-if="{{fundAtLimit || formError}}" role="status">{{fundAtLimit ? '这个小金库今日投币次数已用完' : formError}}</span>
+        <button class="confirm-fund" data-bind-tap="confirmFund" data-disabled="{{!fundAmount || fundAtLimit}}">确认投币</button>
+      </div>
+      <div data-if="{{dialog === 'notes'}}">
+        <span class="dialog-title note-title">云边手账</span>
+        <span class="note-person">{{noteTarget.name}}的小便签</span>
+        <textarea class="focus-input note-draft" data-bind-input="editNote" value="{{noteDraft}}" maxlength="{{noteLimit}}" aria-label="写一张小便签" placeholder="写下今天想记住的小事……"></textarea>
+        <span class="form-error" data-hidden="{{!formError}}" role="status">{{formError}}</span>
+        <button class="save-note" data-bind-tap="saveNote">保存便签</button>
+        <div class="note-history">
+          <span class="note-history-title">以前的便签 <span class="note-history-count">{{notes.length}} 张</span></span>
+          <span class="note-empty" data-if="{{!notes.length}}">这里还没有便签。</span>
+          <div class="note-entry" data-for="{{notes}}">
+            <span class="note-date">{{item.date}}</span>
+            <span class="note-text">{{item.text}}</span>
+          </div>
+        </div>
+      </div>
+      <div data-if="{{dialog === 'allNotes'}}">
+        <span class="dialog-title note-title">全部收藏便签</span>
+        <span class="note-person">云边手账 · 共 {{totalNoteCount}} 张</span>
+        <span class="note-empty" data-if="{{!allNotes.length}}">去任意角色卡片点「收藏」，写下第一张便签。</span>
+        <div class="note-entry" data-for="{{allNotes}}">
+          <div class="note-meta">
+            <div class="avatar note-avatar avatar-{{item.avatarTone}}" aria-data-hidden="true">
+              <span>{{item.initial}}</span>
+              <img  data-if="{{item.avatar}}" src="{{item.avatar}}" mode="aspectFill" data-id="{{item.focusId}}" data-src="{{item.avatar}}" data-bind-error="avatarError">
+            </div>
+            <span class="note-author">{{item.name}}</span>
+            <span class="note-date">{{item.date}}</span>
+          </div>
+          <span class="note-text">{{item.text}}</span>
+        </div>
+      </div>
       <div data-if="{{dialog === 'help'}}">
         <span class="quote">你的注意力是最宝贵的资源</span>
-        <span class="quote">爱自己是一切浪漫的开始</span>
+        <span class="quote">爱自己是浪漫的开始</span>
         <span class="help-copy">把想关注的人或事排到前面。每天最多点赞 50 次，每次投 1 或 2 币。</span>
-        <span class="help-copy">每个投资型小金库每天最多投币 2 次，只保留本金。点「取出」可随时转回全部本金。投给消费型的硬币会直接花掉。</span>
+        <span class="help-copy">每个小金库每天最多投币 2 次，只保留本金。{{investmentLockText}}</span>
+        <span class="help-copy">点星星可以写一张便签，也可以翻看以前写给这个关注项的便签。</span>
       </div>
       <div data-if="{{dialog === 'add' || dialog === 'bio'}}">
         <span class="dialog-title">{{dialog === 'add' ? '新增关注项' : '编辑简介'}}</span>
@@ -106,6 +151,7 @@
             <button class="{{form.kind === 'investment' ? 'chosen' : ''}}" aria-pressed="{{form.kind === 'investment'}}" data-kind="investment" data-bind-tap="chooseKind">投资型</button>
             <button class="{{form.kind === 'consumption' ? 'chosen' : ''}}" aria-pressed="{{form.kind === 'consumption'}}" data-kind="consumption" data-bind-tap="chooseKind">消费型</button>
           </div>
+          <span class="kind-note">投资型把硬币存进小金库，消费型会直接花掉硬币。</span>
         </div>
         <span class="form-error" data-hidden="{{!formError}}" role="status">{{formError}}</span>
         <button class="save-focus" data-bind-tap="saveForm">保存</button>

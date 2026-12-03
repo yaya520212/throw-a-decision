@@ -111,7 +111,7 @@ body { background: #F6F7F9; color: #18191c; }
   justify-content: space-between;
   gap: 8px;
 }
-.focus-toolbar .add-focus, .focus-toolbar .sort-toggle, .focus-dialog .save-focus {
+.focus-toolbar .add-focus, .focus-toolbar .all-notes-button, .focus-toolbar .sort-toggle, .focus-dialog .save-focus {
   min-height: 40px;
   border: 1px solid #e6e8ed;
   border-radius: 12px;
@@ -121,11 +121,29 @@ body { background: #F6F7F9; color: #18191c; }
 .focus-toolbar .add-focus { flex: 1; color: #a82d58; }
 .focus-toolbar .sort-toggle {
   display: flex;
-  flex: 0 0 80px;
+  flex: 0 0 64px;
   align-items: center;
   justify-content: center;
   gap: 4px;
   color: #50555c;
+}
+.focus-toolbar .all-notes-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 9px;
+  border-color: #eadbc5;
+  background: #fffdf7;
+  color: #79523d;
+  white-space: nowrap;
+}
+.all-notes-count {
+  padding: 2px 5px;
+  border-radius: 999px;
+  background: #f6e8d6;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
 }
 .focus-toolbar .is-sorting { border-color: #b0e4f4; background: #e7f8ff; color: #006482; }
 .focus-card {
@@ -154,6 +172,7 @@ body { background: #F6F7F9; color: #18191c; }
 }
 .avatar-pink { --avatar-fill: #ffe4ed; --avatar-ring: #f8bfd0; --avatar-ink: #a53258; }
 .avatar-sky { --avatar-fill: #dff5ff; --avatar-ring: #aee1f7; --avatar-ink: #08648e; }
+.avatar-rose { --avatar-fill: #ffe9e9; --avatar-ring: #f5c7cb; --avatar-ink: #9b4150; }
 .avatar-lilac { --avatar-fill: #f0e6ff; --avatar-ring: #e0cbfa; --avatar-ink: #67409a; }
 .avatar-mint { --avatar-fill: #daf6e9; --avatar-ring: #b1e5cd; --avatar-ink: #21664c; }
 .avatar-coral { --avatar-fill: #ffe4de; --avatar-ring: #f5c4b9; --avatar-ink: #a43f33; }
@@ -164,18 +183,6 @@ body { background: #F6F7F9; color: #18191c; }
 .avatar img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
 .focus-identity { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .focus-name { display: block; font-size: 16px; font-weight: 700; line-height: 1.3; }
-.focus-kind {
-  display: inline-block;
-  margin-top: 4px;
-  padding: 3px 7px;
-  border-radius: 999px;
-  background: #fff0ec;
-  color: #a83b32;
-  font-size: 11px;
-  line-height: 1.2;
-}
-.focus-kind.investment { background: #e7f8ff; color: #006482; }
-.focus-kind.consumption { box-shadow: inset 0 -1px 0 #F25D50; }
 .focus-profile .follow-toggle {
   flex: 0 0 78px;
   min-height: 34px;
@@ -202,27 +209,7 @@ body { background: #F6F7F9; color: #18191c; }
 }
 .bio-copy { min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
 .bio-pencil { flex: none; color: #7a838e; font-size: 15px; line-height: 1.3; }
-.vault-strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 4px 8px;
-  margin-bottom: 7px;
-  padding: 5px 8px;
-  border-radius: 8px;
-  background: #f0faff;
-  color: #006482;
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-}
-.vault-badge { min-width: 0; overflow-wrap: anywhere; }
-.vault-value { font-weight: 700; }
-.vault-total { min-width: 0; color: #586c77; overflow-wrap: anywhere; }
-.vault-progress, .vault-meter { display: flex; align-items: center; gap: 5px; }
-.vault-step { width: 12px; height: 4px; border-radius: 999px; background: #d1e9f3; }
-.vault-step.filled { background: #00AEEC; }
-.focus-actions, .fund-actions, .focus-sort { display: flex; align-items: center; gap: 6px; }
+.focus-actions, .focus-sort { display: flex; align-items: center; gap: 8px; }
 .focus-actions {
   padding-top: 7px;
   border-top: 1px solid #eef0f3;
@@ -230,42 +217,34 @@ body { background: #F6F7F9; color: #18191c; }
 }
 .focus-actions button {
   display: flex;
-  flex: none;
+  flex: 1 1 0;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  min-height: 34px;
-  padding: 0 8px;
+  min-height: 40px;
+  padding: 0 5px;
   border-radius: 999px;
+  background: #f5f6f8;
+  color: #555b64;
   font-size: 12px;
   font-weight: 650;
   white-space: nowrap;
 }
-.focus-actions .like-action { min-width: 48px !important; background: #f5f6f8; color: #555b64; }
 .focus-actions .has-likes {
   background: #ffe8f0;
   color: #aa2a55;
   box-shadow: inset 0 0 0 1px #FB7299;
 }
-.action-icon { flex: none; font-size: 14px; }
-.fund-actions { flex: none; }
-.fund-icon .coin-face { width: 17px; height: 17px; font-size: 9px; }
-.focus-actions .fund-action { background: #e7f8ff; color: #006482; }
-.focus-actions .fund-action:active { background: #00AEEC; color: #133544; }
-.focus-actions .withdraw-action {
-  margin-left: auto;
-  background: #e5f8ec;
-  color: #176738;
-  box-shadow: inset 0 0 0 1px #26B864;
+.action-icon { display: block; flex: none; width: 18px; height: 18px; }
+.action-coin {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  background: linear-gradient(145deg, #fff0a8 8%, #ffcc4d 48%, #efa121 80%);
+  box-shadow: inset 0 0 0 1.5px #ffe080, 0 1px 2px #c6893b50;
+  font-size: 10px;
 }
-.spent-total {
-  min-width: 0;
-  margin-left: auto;
-  color: #95443e;
-  font-size: 11px;
-  text-align: right;
-  overflow-wrap: anywhere;
-}
+.focus-actions .has-notes { background: #fff6e7; color: #80501e; }
 .focus-sort {
   justify-content: flex-end;
   margin-top: 8px;
@@ -342,6 +321,71 @@ body { background: #F6F7F9; color: #18191c; }
 }
 .focus-dialog .dialog-close { position: absolute; top: 7px; right: 8px; border: 0; }
 .dialog-title, .quote { display: block; margin: 0 37px 10px 0; font-size: 18px; line-height: 1.55; }
+.fund-dialog {
+  max-width: 360px;
+  padding: 22px 16px 16px;
+  border-radius: 20px;
+  box-shadow: 0 12px 42px #34273426;
+}
+.fund-dialog .dialog-close { top: 9px; right: 9px; background: #f6f7f8; }
+.fund-title { margin-bottom: 5px; font-size: 19px; font-weight: 750; overflow-wrap: anywhere; }
+.fund-rule { display: block; color: #685747; font-size: 12px; line-height: 1.55; }
+.fund-balance {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #f6f7f9;
+  color: #525962;
+  font-size: 12px;
+}
+.fund-balance-value { color: #18191c; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.fund-options { display: flex; gap: 10px; }
+.fund-dialog .fund-option {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  min-height: 132px;
+  padding: 7px;
+  border: 2px solid #e9e5dc;
+  border-radius: 12px;
+  background: #fffcf6;
+  color: #543f25;
+  font-weight: 700;
+}
+.fund-dialog .fund-option.selected {
+  border-color: #df5784;
+  background: #fff0f5;
+  color: #9e2851;
+}
+.fund-art {
+  display: block;
+  width: 100%;
+  max-width: 104px;
+  height: 92px;
+  border-radius: 6px;
+  object-fit: contain;
+}
+.fund-dialog .fund-option[disabled] { opacity: 1; border-color: #e7e8eb; background: #f6f7f8; color: #626871; }
+.fund-option[disabled] .fund-art { opacity: .55; filter: saturate(.55); }
+.fund-insufficient { color: #813a43; font-size: 11px; font-weight: 500; }
+.fund-dialog .confirm-fund {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 14px;
+  border-radius: 10px;
+  background: #b82d61;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.fund-dialog .confirm-fund[disabled] { background: #eceef1; color: #636972; opacity: 1; }
 .quote { color: #a82d58; }
 .help-copy { display: block; margin: 14px 0 0; font-size: 14px; line-height: 1.65; }
 .focus-label { display: block; padding: 7px 0; font-size: 13px; }
@@ -361,7 +405,87 @@ body { background: #F6F7F9; color: #18191c; }
 .kind-options { display: flex; gap: 8px; }
 .kind-options .chosen { background: #e7f8ff; color: #006482; border-color: #aee1f7; font-weight: 600; }
 .kind-options button { flex: 1; }
+.kind-note { display: block; margin-top: 8px; color: #555b64; font-size: 12px; line-height: 1.55; }
 .focus-dialog .save-focus { width: 100%; margin-top: 14px; background: #a82d58; color: #fff; }
+.note-dialog {
+  max-width: 374px;
+  padding: 24px 17px 20px 28px;
+  border-color: #eadbc5;
+  background-color: #FFFDF7;
+  background-image:
+    linear-gradient(to right, transparent 14px, #e4b5ad 14px 15px, transparent 15px),
+    repeating-linear-gradient(to bottom, transparent 0 27px, #efe7d9 27px 28px);
+  box-shadow: 0 12px 40px #69432130;
+  color: #5b4634;
+}
+.note-dialog::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 52px;
+  width: 12px;
+  height: 19px;
+  background: #b75859;
+  border-radius: 0 0 5px 5px;
+  pointer-events: none;
+}
+.note-dialog .dialog-close { background: #fcf4e6; color: #6c5642; }
+.note-title, .note-person, .note-draft, .note-text, .note-history-title {
+  font-family: 'HanziPen SC', 'Kaiti SC', 'STKaiti', 'KaiTi', 'PingFang SC', serif;
+}
+.note-title { margin-bottom: 2px; font-size: 24px; }
+.note-person { display: block; margin-bottom: 14px; font-size: 15px; overflow-wrap: anywhere; }
+.note-dialog .note-draft {
+  height: 108px;
+  padding: 8px 10px;
+  border-color: #e5d5b9;
+  background-color: #fffdf7;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 25px, #efe7d9 25px 26px);
+  background-position: 0 8px;
+  color: #4f3a2a;
+  font-size: 16px;
+  line-height: 26px;
+}
+.note-dialog .save-note {
+  width: 100%;
+  min-height: 42px;
+  margin-top: 10px;
+  border-radius: 9px;
+  background: #8f5c3c;
+  color: #fffdf7;
+  font-weight: 650;
+}
+.note-history { margin-top: 18px; }
+.note-history-title { display: block; margin-bottom: 8px; font-size: 16px; }
+.note-history-count, .note-empty, .note-date { color: #76614a; font-size: 12px; }
+.note-history-count { margin-left: 4px; }
+.note-entry {
+  margin-top: 8px;
+  padding: 8px 10px 10px;
+  border: 1px solid #ebdfca;
+  border-radius: 8px;
+  background: #fffdf7;
+}
+.note-meta { display: flex; align-items: center; gap: 7px; }
+.note-avatar {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 26px;
+  height: 26px;
+  border: 1px solid var(--avatar-ring, #f2caaa);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--avatar-fill, #fff0e0);
+  color: var(--avatar-ink, #884b26);
+  font-size: 12px;
+}
+.note-author { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 13px; font-weight: 600; }
+.note-meta .note-date { flex: none; }
+.note-date, .note-text { display: block; }
+.note-text { margin-top: 3px; font-size: 16px; line-height: 1.625; white-space: pre-wrap; overflow-wrap: anywhere; }
 .form-error, .focus-error { color: #7d3129; font-size: 13px; line-height: 1.45; }
 .form-error { display: block; margin-top: 8px; }
 .focus-error {
